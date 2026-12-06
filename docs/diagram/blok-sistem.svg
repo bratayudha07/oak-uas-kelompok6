@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Diagram blok sistem PC lab i5-12400">
+<rect width="980" height="560" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7c"/></marker></defs>
+<text x="24" y="30" font-size="15" font-weight="700" fill="#1f2d3d" text-anchor="start">Diagram blok PC Lab Informatika — Intel Core i5-12400 + B660</text>
+<text x="24" y="48" font-size="10.5" font-weight="400" fill="#5b6b7c" text-anchor="start">Garis tebal = jalur data berbandwidth tinggi; garis putus-putus merah = titik jenuh potensial.</text>
+<rect x="24" y="66" width="392" height="236" rx="8" fill="#f7fafd" stroke="#1f2d3d" stroke-width="1.8"/>
+<text x="40" y="88" font-size="12" font-weight="700" fill="#1f2d3d" text-anchor="start">Intel Core i5-12400 · LGA1700 · PBP 65 W (MTP 117 W)</text>
+<text x="40" y="105" font-size="10.5" font-weight="400" fill="#5b6b7c" text-anchor="start">6× Golden Cove P-core / 12 thread · L3 18 MB shared</text>
+<rect x="40" y="118" width="112" height="44" rx="6" fill="#dbe7f3" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="96" y="136" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="middle">Core 0</text>
+<text x="96" y="151" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">L1D 48K · L2 1,25M</text>
+<rect x="162" y="118" width="112" height="44" rx="6" fill="#dbe7f3" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="218" y="136" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="middle">Core 1</text>
+<text x="218" y="151" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">L1D 48K · L2 1,25M</text>
+<rect x="284" y="118" width="112" height="44" rx="6" fill="#dbe7f3" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="340" y="136" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="middle">Core 2</text>
+<text x="340" y="151" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">L1D 48K · L2 1,25M</text>
+<rect x="40" y="170" width="112" height="44" rx="6" fill="#dbe7f3" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="96" y="188" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="middle">Core 3</text>
+<text x="96" y="203" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">L1D 48K · L2 1,25M</text>
+<rect x="162" y="170" width="112" height="44" rx="6" fill="#dbe7f3" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="218" y="188" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="middle">Core 4</text>
+<text x="218" y="203" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">L1D 48K · L2 1,25M</text>
+<rect x="284" y="170" width="112" height="44" rx="6" fill="#dbe7f3" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="340" y="188" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="middle">Core 5</text>
+<text x="340" y="203" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">L1D 48K · L2 1,25M</text>
+<rect x="40" y="226" width="112" height="44" rx="6" fill="#f6e3bd" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="96" y="244" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="middle">UHD 730</text>
+<text x="96" y="259" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">24 EU · 1,45 GHz</text>
+<rect x="160" y="226" width="112" height="44" rx="6" fill="#dff0da" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="216" y="244" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="middle">IMC</text>
+<text x="216" y="259" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">2× DDR4-3200</text>
+<rect x="280" y="226" width="116" height="44" rx="6" fill="#dbe7f3" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="338" y="244" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="middle">PCIe root</text>
+<text x="338" y="259" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">5.0 x16 + 4.0 x4</text>
+<text x="40" y="291" font-size="9.5" font-weight="400" fill="#5b6b7c" text-anchor="start">Ring/LLC interconnect: core, iGPU, IMC, dan PCIe berbagi L3 18 MB</text>
+<rect x="470" y="96" width="210" height="88" rx="6" fill="#dff0da" stroke="#1f2d3d" stroke-width="1.6"/>
+<text x="575" y="118" font-size="11.5" font-weight="700" fill="#1f2d3d" text-anchor="middle">2× 8 GB DDR4-3200</text>
+<text x="575" y="136" font-size="9.5" font-weight="400" fill="#5b6b7c" text-anchor="middle">dual-channel, 64 bit/ch</text>
+<text x="575" y="154" font-size="10" font-weight="600" fill="#1f2d3d" text-anchor="middle">51,2 GB/s · ~80 ns</text>
+<text x="575" y="171" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">dipakai CPU + iGPU (UMA)</text>
+<line x1="416" y1="140" x2="466" y2="140" stroke="#5b6b7c" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="441" y="132" font-size="8.5" font-weight="400" fill="#5b6b7c" text-anchor="middle">DDR4</text>
+<rect x="470" y="226" width="210" height="76" rx="6" fill="#dbe7f3" stroke="#1f2d3d" stroke-width="1.6"/>
+<text x="575" y="248" font-size="11.5" font-weight="700" fill="#1f2d3d" text-anchor="middle">NVMe SSD M.2</text>
+<text x="575" y="266" font-size="9.5" font-weight="400" fill="#5b6b7c" text-anchor="middle">PCIe 4.0 x4 (langsung CPU)</text>
+<text x="575" y="284" font-size="10" font-weight="600" fill="#1f2d3d" text-anchor="middle">7,88 GB/s teoretis</text>
+<line x1="416" y1="264" x2="466" y2="264" stroke="#5b6b7c" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="441" y="256" font-size="8.5" font-weight="400" fill="#5b6b7c" text-anchor="middle">PCIe 4.0 x4</text>
+<rect x="720" y="96" width="236" height="206" rx="8" fill="#fbf7ef" stroke="#1f2d3d" stroke-width="1.8"/>
+<text x="736" y="118" font-size="12" font-weight="700" fill="#1f2d3d" text-anchor="start">Intel B660 (PCH)</text>
+<text x="736" y="135" font-size="9.5" font-weight="400" fill="#c0392b" text-anchor="start">DMI 4.0 x4 → 7,88 GB/s</text>
+<text x="736" y="152" font-size="9.5" font-weight="400" fill="#5b6b7c" text-anchor="start">6× PCIe 4.0 + 8× PCIe 3.0</text>
+<text x="736" y="169" font-size="9.5" font-weight="400" fill="#5b6b7c" text-anchor="start">4× SATA 6 Gb/s · USB 3.2</text>
+<rect x="736" y="182" width="204" height="100" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="746" y="202" font-size="9.5" font-weight="400" fill="#1f2d3d" text-anchor="start">LAN 2,5 GbE</text>
+<text x="930" y="202" font-size="9.5" font-weight="400" fill="#5b6b7c" text-anchor="end">0,31 GB/s</text>
+<text x="746" y="224" font-size="9.5" font-weight="400" fill="#1f2d3d" text-anchor="start">Audio + USB 2.0</text>
+<text x="930" y="224" font-size="9.5" font-weight="400" fill="#5b6b7c" text-anchor="end">—</text>
+<text x="746" y="246" font-size="9.5" font-weight="400" fill="#1f2d3d" text-anchor="start">Wi-Fi 6E (AX211)</text>
+<text x="930" y="246" font-size="9.5" font-weight="400" fill="#5b6b7c" text-anchor="end">~0,3 GB/s</text>
+<text x="746" y="268" font-size="9.5" font-weight="400" fill="#1f2d3d" text-anchor="start">Slot PCIe x1/x4</text>
+<text x="930" y="268" font-size="9.5" font-weight="400" fill="#5b6b7c" text-anchor="end">0,98–3,94 GB/s</text>
+<line x1="416" y1="205" x2="716" y2="205" stroke="#c0392b" stroke-width="2.2" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<text x="566" y="196" font-size="8.5" font-weight="400" fill="#a33" text-anchor="middle">DMI 4.0 x4 — dipakai bersama semua perangkat PCH</text>
+<line x1="135" y1="352" x2="837" y2="352" stroke="#b8c4d0" stroke-width="1.6"/>
+<line x1="838" y1="302" x2="838" y2="348" stroke="#5b6b7c" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="24" y="380" width="222" height="52" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="135" y="402" font-size="9.5" font-weight="600" fill="#1f2d3d" text-anchor="middle">SATA SSD / HDD</text>
+<text x="135" y="418" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">0,6 GB/s</text>
+<line x1="135" y1="354" x2="135" y2="376" stroke="#b8c4d0" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="258" y="380" width="222" height="52" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="369" y="402" font-size="9.5" font-weight="600" fill="#1f2d3d" text-anchor="middle">USB 3.2 Gen 2x2</text>
+<text x="369" y="418" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">2,46 GB/s</text>
+<line x1="369" y1="354" x2="369" y2="376" stroke="#b8c4d0" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="492" y="380" width="222" height="52" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="603" y="402" font-size="9.5" font-weight="600" fill="#1f2d3d" text-anchor="middle">USB 3.2 Gen 2</text>
+<text x="603" y="418" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">1,23 GB/s</text>
+<line x1="603" y1="354" x2="603" y2="376" stroke="#b8c4d0" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="726" y="380" width="222" height="52" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="837" y="402" font-size="9.5" font-weight="600" fill="#1f2d3d" text-anchor="middle">LAN 2,5 GbE + Wi-Fi 6E</text>
+<text x="837" y="418" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="middle">~0,6 GB/s</text>
+<line x1="837" y1="354" x2="837" y2="376" stroke="#b8c4d0" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="480" y="346" font-size="8.5" font-weight="400" fill="#5b6b7c" text-anchor="middle">bus downstream PCH (berbagi DMI)</text>
+<rect x="24" y="480" width="700" height="58" rx="6" fill="#fdf1ef" stroke="#c0392b" stroke-width="1.4"/>
+<text x="40" y="500" font-size="10.5" font-weight="700" fill="#8e2b20" text-anchor="start">Bottleneck BUS: satu-satunya jalur CPU↔PCH adalah DMI 4.0 x4 (7,88 GB/s).</text>
+<text x="40" y="518" font-size="9.5" font-weight="400" fill="#8e2b20" text-anchor="start">NVMe pada M.2 CPU-attached tidak berbagi jalur ini; bila dipindah ke slot PCH, throughput NVMe dan USB saling berebut.</text>
+<text x="40" y="532" font-size="9.5" font-weight="400" fill="#8e2b20" text-anchor="start">PCIe 5.0 x16 di SKU ini praktis idle pada PC lab tanpa GPU diskrit — 63 GB/s tidak terpakai.</text>
+</svg>

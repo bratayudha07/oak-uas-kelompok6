@@ -1,0 +1,12 @@
+link,effective_gbs
+DDR4-3200 (2 kanal),51.20
+DDR5-4800 (2 kanal),76.80
+PCIe 5.0 x16,63.02
+PCIe 4.0 x16,31.51
+PCIe 4.0 x4 (NVMe),7.88
+PCIe 3.0 x4 (NVMe),3.94
+SATA 6 Gb/s,0.60
+USB 3.2 Gen 1 (5 Gb/s),0.50
+USB 3.2 Gen 2 (10 Gb/s),1.23
+USB 3.2 Gen 2x2 (20 Gb/s),2.46
+USB4 / Thunderbolt 3 (40 Gb/s),4.92

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kelompok 3 — Analisis Arsitektur PC Laboratorium Kampus</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root {
+    --ink:#1f2d3d; --muted:#55636f; --line:#c9d3dd; --blue:#1f4e79;
+    --blue-soft:#eaf1f8; --amber:#8a5a00; --green:#2e6b24; --red:#a02c20;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; color: var(--ink);
+    font-family: "Source Serif 4", "Noto Serif", Georgia, serif;
+    font-size: 10.2pt; line-height: 1.45; text-align: justify;
+  }
+  h1, h2, h3, h4, .sans { font-family: "Source Sans 3", "IBM Plex Sans", sans-serif; }
+  h1 { font-size: 20pt; line-height: 1.15; margin: 0 0 4mm; font-weight: 700; }
+  h2 { font-size: 13.5pt; margin: 6mm 0 2mm; color: var(--blue);
+       border-bottom: 1.2pt solid var(--blue); padding-bottom: 1mm; }
+  h3 { font-size: 11pt; margin: 4mm 0 1.2mm; }
+  p { margin: 0 0 2.2mm; }
+  ul, ol { margin: 0 0 2.4mm 5mm; padding: 0; }
+  li { margin-bottom: 0.9mm; }
+  small, .small { font-size: 8.6pt; text-align: left; }
+  .muted { color: var(--muted); }
+  .page-break { break-page: always; page-break-before: always; }
+  .keep { break-inside: avoid; page-break-inside: avoid; }
+  .callout.two ol { column-count: 2; column-gap: 6mm; }
+
+  /* cover */
+  .cover { border-top: 4pt solid var(--blue); padding-top: 5mm; }
+  .kicker { font-family:"Source Sans 3",sans-serif; font-size: 9pt; letter-spacing: .12em;
+            text-transform: uppercase; color: var(--muted); }
+  .subtitle { font-size: 12pt; color: var(--muted); margin-bottom: 5mm; }
+  .meta { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 9.3pt; }
+  .meta td { padding: 1.4mm 2mm; border-bottom: .6pt solid var(--line); vertical-align: top; }
+  .meta td:first-child { width: 32mm; color: var(--muted); font-family:"Source Sans 3",sans-serif; }
+
+  .abstract { background: var(--blue-soft); border-left: 3pt solid var(--blue);
+              padding: 3mm 4mm; margin: 4mm 0; font-size: 9.6pt; }
+  .abstract b { font-family:"Source Sans 3",sans-serif; }
+
+  table.data { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm;
+               font-family:"Source Sans 3",sans-serif; font-size: 8.8pt; }
+  table.data th { background: #eef3f8; text-align: left; padding: 1.4mm 1.8mm;
+                  border: .6pt solid var(--line); font-weight: 600; }
+  table.data td { padding: 1.2mm 1.8mm; border: .6pt solid var(--line); vertical-align: top; text-align: left; }
+  table.data thead { display: table-header-group; }
+  table.data tr:nth-child(even) td { background: #fafcfe; }
+  table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data tr.hl td { background: #fff4e2; font-weight: 600; }
+  .ok { color: var(--green); font-weight: 600; }
+  .bad { color: var(--red); font-weight: 600; }
+
+  figure { margin: 3mm 0 4mm; break-inside: avoid; page-break-inside: avoid; }
+  figure img { width: 100%; display: block; border: .6pt solid var(--line); }
+  figure.shrink img { width: 84%; margin: 0 auto; }
+  pre.tight { line-height: 1.28; padding: 2mm 2.4mm; }
+  figcaption { font-family:"Source Sans 3",sans-serif; font-size: 8.4pt; color: var(--muted); text-align: left;
+               margin-top: 1.4mm; text-align: left; }
+  figcaption b { color: var(--ink); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .callout { border: .8pt solid var(--line); background: #fbfcfe; padding: 2.5mm 3mm;
+             margin: 2.5mm 0; font-size: 9.3pt; break-inside: avoid; }
+  .callout.warn { background: #fdf4f1; border-color: #e2b3a9; }
+  .callout.key { background: #f2f7ec; border-color: #b9d3aa; }
+  .callout h4 { margin: 0 0 1.2mm; font-size: 9.6pt; }
+  code, pre { font-family: "DejaVu Sans Mono", monospace; }
+  code { font-size: 8.4pt; background: #f1f4f7; padding: 0 .6mm; border-radius: 1pt; }
+  pre { font-size: 8pt; line-height: 1.35; background: #f6f8fa; border: .6pt solid var(--line);
+        padding: 2.2mm 2.6mm; overflow-x: hidden; white-space: pre-wrap; margin: 2mm 0; }
+  .refs { font-size: 8.5pt; }
+  .refs li { margin-bottom: 1.2mm; }
+  .refs a { color: var(--blue); text-decoration: none; word-break: break-all; }
+  .toc-note { font-size: 8.6pt; color: var(--muted); }
+  .footnote { font-size: 8.2pt; color: var(--muted); border-top: .6pt solid var(--line);
+              padding-top: 1.4mm; margin-top: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="kicker">Laporan Proyek Akhir (UAS) · Organisasi dan Arsitektur Komputer</div>
+  <h1>Analisis Arsitektur Komputer pada PC Laboratorium Kampus:<br>
+      Pipeline, Hierarki Memori, BUS I/O, dan Efisiensi Daya</h1>
+  <p class="subtitle">Studi kasus PC laboratorium berbasis Intel Core i5-12400 dengan pembanding AMD Ryzen 5 5600G · Kelompok 3</p>
+
+  <table class="meta">
+    <tr><td>Mata kuliah</td><td>Organisasi dan Arsitektur Komputer (INF62310, 3 SKS, Semester 2)</td></tr>
+    <tr><td>Dosen pengampu</td><td>Layli Hardiyanti, S.Kom., M.M.S.I.</td></tr>
+    <tr><td>Tahun akademik</td><td>2025/2026 · cakupan materi Pertemuan 8–15 (CPMK0303)</td></tr>
+    <tr><td>Kelompok / kasus</td><td>Kelompok 3 · Komputer Laboratorium Kampus / PC Kantor Standar</td></tr>
+    <tr><td>Sistem target</td><td>PC Lab A: i5-12400 + B660 + 16 GB DDR4-3200 + NVMe PCIe 4.0 x4<br>
+        Pembanding: PC Kantor B: Ryzen 5 5600G + B550 + 16 GB DDR4-3200 + NVMe PCIe 3.0 x4</td></tr>
+    <tr><td>Alat simulasi</td><td>Ripes 2.3.1 (RISC-V, mode CLI) · Python 3 (analisis FIFO/LRU &amp; AMAT) · Spreadsheet-ready CSV</td></tr>
+    <tr><td>Anggota</td><td>1) <span class="muted">[nama]</span> — CPU &amp; simulasi instruksi ·
+        2) <span class="muted">[nama]</span> — memori &amp; virtual memory ·
+        3) <span class="muted">[nama]</span> — BUS, I/O &amp; akselerator AI ·
+        4) <span class="muted">[nama]</span> — keamanan hardware &amp; efisiensi daya</td></tr>
+  </table>
+
+  <div class="abstract">
+    <b>Ringkasan.</b> Laporan ini membedah arsitektur PC laboratorium kampus melalui tiga lapis bukti:
+    spesifikasi vendor, simulasi instruksi RISC-V, dan perhitungan kuantitatif memori/daya.
+    Ripes 5-stage menunjukkan bahwa unit forwarding menghapus 11 siklus pada satu load-use hazard
+    (28 → 17 siklus, CPI 2,80 → 1,70), sedangkan prosesor tanpa <i>hazard unit</i> menghasilkan data
+    yang salah secara senyap (0x1000000f alih-alih 33). Uji cache 512 B membuktikan <i>conflict miss</i>
+    bukan persoalan kapasitas: pola dua array 512 B berjarak tepat satu set membuat direct-mapped
+    mencapai 0 % hit, sedangkan 2-way mencapai 72,7 % dan memotong AMAT dari 6,17 ns ke 2,38 ns.
+    Pada beban multitasking, LRU menekan <i>page fault</i> 43 % (14 → 8) dan EMAT 70 µs → 40 µs.
+    Untuk jalur data, DMI 4.0 x4 (7,88 GB/s) terbukti menjadi satu-satunya titik jenuh BUS karena
+    dipakai bersama NVMe, SATA, USB, dan LAN. Terakhir, i5-12400 memberi ≈180 poin Cinebench R23 per watt
+    versus ≈139 pada 5600G, sementara iGPU tanpa NPU menjadikan inferensi AI lokal terikat bandwidth
+    memori (≈17 token/detik untuk model 3 miliar parameter INT8).
+  </div>
+
+  <p class="small muted">Semua angka simulasi berasal dari artefak yang dapat direproduksi
+  (<code>sim/run_all.sh</code>, <code>sim/analyze.py</code>) dan disimpan di <code>sim/reports/</code>.
+  Diagram digambar sendiri dengan SVG dan bukan salinan gambar internet.</p>
+</section>
+
+<!-- ============================== BAB 1 ============================== -->
+<h2 class="page-break">1. Profil Sistem dan Tabel Spesifikasi Target</h2>
+
+<h3>1.1 Konteks, batasan, dan metode</h3>
+<p>Laboratorium Informatika kampus mengoperasikan PC kantor standar untuk praktikum pemrograman,
+browser e-learning, dan perangkat lunak perkantoran. Kelompok 3 menganalisis kelas perangkat ini
+dengan dua konfigurasi acuan yang mewakili dua generasi platform yang paling umum di lab:
+platform Intel LGA1700 (Core i5-12400 + B660) dan platform AMD AM4 (Ryzen 5 5600G + B550).
+Konfigurasi acuan dipilih karena keduanya berada pada kelas harga dan TDP yang sama (65 W),
+memiliki 6 core/12 thread, serta mengandalkan iGPU sehingga tidak memerlukan kartu grafis diskrit —
+kondisi tipikal PC lab yang harus murah, senyap, dan hemat daya.</p>
+
+<p>Metode kerja mengikuti lima langkah wajib pada panduan. <b>(1)</b> Peran dibagi empat sesuai
+subsistem. <b>(2)</b> Spesifikasi diambil dari dokumentasi resmi vendor (Intel ARK, AMD, WikiChip)
+dan tidak dari blog opini. <b>(3)</b> Diagram blok digambar ulang sendiri (Gambar 1). <b>(4)</b> Simulasi
+instruksi dijalankan di Ripes dan perhitungan memori dilakukan dengan skrip yang keluarannya berupa
+CSV sehingga dapat dipindahkan ke Google Sheets. <b>(5)</b> Bottleneck, keamanan, dan daya dianalisis
+pada Bab 4 dan 5.</p>
+
+<div class="callout warn">
+  <h4>Batas kejujuran data</h4>
+  <p style="margin:0">Spesifikasi perangkat adalah data vendor, bukan hasil pengukuran lab. Ripes memodelkan
+  prosesor RISC-V 5-stage, <i>bukan</i> Golden Cove atau Zen 3; karena itu angka siklus Ripes dipakai untuk
+  membuktikan <i>mekanisme</i> (hazard, conflict miss, ILP), sedangkan AMAT memakai latensi terukur dari
+  literatur arsitektur. Ripes juga tidak memasukkan waktu cache ke dalam siklus pipeline, sehingga
+  kolom siklus pada uji cache identik antar-konfigurasi dan tidak boleh ditafsirkan sebagai percepatan.</p>
+</div>
+
+<h3>1.2 Tabel spesifikasi sistem target</h3>
+<table class="data">
+  <thead><tr><th style="width:22%">Parameter</th><th style="width:39%">PC Lab A — Intel Core i5-12400</th><th style="width:39%">Pembanding — AMD Ryzen 5 5600G</th></tr></thead>
+  <tr><td>ISA / mikroarsitektur</td><td>x86-64 · Golden Cove (Alder Lake, Intel 7)</td><td>x86-64 · Zen 3 (Cezanne, TSMC 7 nm)</td></tr>
+  <tr><td>Core / thread</td><td>6 P-core / 12 thread (tanpa E-core)</td><td>6 core / 12 thread (SMT)</td></tr>
+  <tr><td>Frekuensi</td><td>2,5 GHz base · 4,4 GHz boost</td><td>3,9 GHz base · 4,4 GHz boost</td></tr>
+  <tr><td>L1 (per core)</td><td>48 KB data (12-way) + 32 KB instruksi (8-way)</td><td>32 KB data + 32 KB instruksi (8-way)</td></tr>
+  <tr><td>L2 (per core)</td><td>1,25 MB · total 7,5 MB</td><td>512 KB · total 3 MB</td></tr>
+  <tr><td>L3 (shared)</td><td>18 MB Smart Cache</td><td>16 MB (satu CCX)</td></tr>
+  <tr><td>Memori</td><td>2× 8 GB DDR4-3200 dual-channel (dukung DDR5-4800)</td><td>2× 8 GB DDR4-3200 dual-channel (hanya DDR4)</td></tr>
+  <tr><td>Bandwidth memori</td><td>51,2 GB/s (DDR4) · 76,8 GB/s (DDR5)</td><td>51,2 GB/s</td></tr>
+  <tr><td>iGPU</td><td>Intel UHD 730 · 24 EU · 1,45 GHz</td><td>Radeon Vega 7 · 7 CU (448 SP) · 1,9 GHz</td></tr>
+  <tr><td>PCIe dari CPU</td><td>PCIe 5.0 x16 + PCIe 4.0 x4</td><td>PCIe 3.0 x16 + PCIe 3.0 x4</td></tr>
+  <tr><td>Chipset</td><td>B660: 6× PCIe 4.0 + 8× PCIe 3.0, DMI 4.0 x4, 4× SATA</td><td>B550: 10× PCIe 3.0, uplink 3.0 x4, 4–6× SATA</td></tr>
+  <tr><td>USB (chipset)</td><td>2× 20 Gb/s + 4× 10 Gb/s + 6× 5 Gb/s</td><td>2× 10 Gb/s + 2× 5 Gb/s + 6× USB 2.0</td></tr>
+  <tr><td>Penyimpanan</td><td>NVMe PCIe 4.0 x4 (7,88 GB/s) + SATA 6 Gb/s</td><td>NVMe PCIe 3.0 x4 (3,94 GB/s) + SATA 6 Gb/s</td></tr>
+  <tr><td>Daya</td><td>PBP 65 W · MTP 117 W</td><td>TDP 65 W · cTDP 45–65 W · PPT 88 W</td></tr>
+  <tr><td>Keamanan platform</td><td>TPM 2.0 via Intel PTT (fTPM) + Secure Boot UEFI</td><td>TPM 2.0 via AMD fTPM (AGESA) + Secure Boot UEFI</td></tr>
+</table>
+<p class="small muted">Sumber: Intel ARK [1][2], AMD [3], WikiChip [4], TechPowerUp [5]; cache per core diverifikasi silang.</p>
+
+<h3>1.3 Diagram blok dan jalur data</h3>
+<figure class="shrink">
+  <img src="diagram/blok-sistem.svg" alt="Diagram blok PC lab i5-12400">
+  <figcaption><b>Gambar 1.</b> Diagram blok buatan sendiri untuk PC Lab A. Perhatikan bahwa hanya satu jalur
+  (DMI 4.0 x4) menghubungkan CPU dengan seluruh perangkat PCH, sedangkan NVMe M.2 dan slot x16 terhubung
+  langsung ke CPU. Angka bandwidth dihitung pada Bab 4.</figcaption>
+</figure>
+
+<h3>1.4 Checklist verifikasi lapangan</h3>
+<p>Karena unit lab dapat berbeda dari konfigurasi acuan, tabel di atas harus diverifikasi ulang di
+ruang lab. Perintah berikut cukup dijalankan sekali per PC dan hasilnya dilampirkan:</p>
+<pre class="tight">lscpu | grep -E "Model name|Thread|Core|L1d|L2|L3|MHz"
+sudo dmidecode -t memory | grep -E "Speed|Size|Type:"     # tipe & kecepatan RAM
+lspci -tv                                                  # topologi PCIe (NVMe di CPU atau PCH?)
+sudo nvme list                                             # model & link speed NVMe
+cat /sys/class/tpm/tpm0/tpm_version_major                  # TPM 2.0 tersedia
+mokutil --sb-state                                         # status Secure Boot</pre>
+
+<div class="keep">
+<h3>1.5 Profil beban kerja dan implikasinya terhadap hierarki</h3>
+<p>Spesifikasi di atas baru bermakna bila dibandingkan dengan beban kerja nyata. Tabel berikut adalah
+estimasi <i>working set</i> tipikal satu sesi praktikum di lab (browser e-learning, IDE, office, dan
+layanan konferensi), diambil dari kebutuhan memori aplikasi desktop modern:</p>
+<table class="data">
+  <thead><tr><th>Komponen beban</th><th class="num">Working set (RAM)</th><th>Subsistem yang menanggung</th></tr></thead>
+  <tr><td>OS + desktop + layanan latar</td><td class="num">1,5–2,0 GB</td><td>DRAM, page cache</td></tr>
+  <tr><td>Browser 10–15 tab (e-learning + dokumentasi)</td><td class="num">0,8–2,0 GB</td><td>L3 (render), DRAM</td></tr>
+  <tr><td>IDE / editor + kompiler</td><td class="num">0,5–1,5 GB</td><td>L2/L3 (hot), DRAM (build)</td></tr>
+  <tr><td>Office suite</td><td class="num">0,3–0,6 GB</td><td>DRAM</td></tr>
+  <tr><td>Konferensi video / Teams</td><td class="num">0,4–0,8 GB</td><td>iGPU (encode), DRAM</td></tr>
+  <tr class="hl"><td>Total sesi aktif</td><td class="num">3,5–6,9 GB</td><td>L3 18 MB menutupi ≈0,3–0,5 %</td></tr>
+</table>
+<p>Dua konsekuensi langsung. <b>Pertama</b>, L3 18 MB hanya menutupi sebagian kecil working set, sehingga
+sebagian besar akses berakhir di DRAM: inilah dasar skenario B pada §3.3 (hit L1 85 %, L2 60 %, L3 70 %).
+<b>Kedua</b>, 16 GB RAM adalah batas bawah yang wajar untuk satu sesi; dua sesi bersamaan atau
+container Docker akan menyentuh swap, dan biaya satu page fault (≈100 µs) setara 78.000 kali akses L1.
+Karena itu rekomendasi anggaran lab pada §4.4 memprioritaskan RAM sebelum lane PCIe.</p>
+</div>
+
+<h3>1.6 Pembagian peran dan artefak tiap subsistem</h3>
+<p>Sesuai langkah pertama panduan, tanggung jawab dibagi empat menurut subsistem yang dianalisis.
+Setiap anggota memiliki artefak yang dapat diperiksa ulang, sehingga nilai individu pada sesi tanya jawab
+bertumpu pada bab dan berkas yang ia kerjakan sendiri.</p>
+<table class="data">
+  <thead><tr><th>Anggota / peran</th><th>Subsistem</th><th>Bab</th><th>Artefak yang dihasilkan</th></tr></thead>
+  <tr><td>1 · CPU &amp; pipeline</td><td>Core, hazard, ILP</td><td>Bab 2</td>
+      <td><code>hazard_loaduse.S</code>, <code>hazard_nopfix.S</code>, <code>ilp_*.S</code>, <code>*.RV32_*.json</code></td></tr>
+  <tr><td>2 · Memori &amp; virtual memory</td><td>L1–L3, cache, paging</td><td>Bab 3</td>
+      <td><code>cache_stream.S</code>, <code>cache_conflict.S</code>, <code>amat.csv</code>, <code>page_fifo_lru.csv</code></td></tr>
+  <tr><td>3 · BUS, I/O &amp; akselerator</td><td>PCIe, DMI, USB, iGPU</td><td>Bab 4</td>
+      <td><code>bus_bandwidth.csv</code>, diagram blok, perhitungan GFLOPS &amp; token/detik</td></tr>
+  <tr><td>4 · Keamanan &amp; daya</td><td>TPM, Secure Boot, perf/W</td><td>Bab 5</td>
+      <td>tabel audit BIOS, rekap Cinebench R23 &amp; watt, perhitungan biaya listrik</td></tr>
+  <tr><td>Semua</td><td>Integrasi &amp; reproduksi</td><td>Bab 1, 6, lampiran</td>
+      <td><code>run_all.sh</code>, <code>analyze.py</code>, tabel spesifikasi, daftar pustaka</td></tr>
+</table>
+
+<div class="callout key two">
+  <h4>1.7 Lima temuan utama laporan ini</h4>
+  <ol style="margin:0">
+    <li><b>Forwarding, bukan NOP, yang menghapus biaya hazard.</b> 28 → 17 siklus (CPI 2,80 → 1,70);
+        prosesor tanpa hazard unit "lebih cepat" tetapi salah (0x1000000f alih-alih 33).</li>
+    <li><b>Kapasitas cache tidak menjamin hit rate.</b> Cache 512 B yang sama memberi 0 % hit pada pola
+        conflict dan 72,73 % pada 2-way, memotong AMAT 6,17 → 2,38 ns.</li>
+    <li><b>LRU mengalahkan FIFO hanya bila ada lokalitas temporal.</b> 14 → 8 page fault (EMAT 70 → 40 µs),
+        tetapi keduanya identik pada trace streaming murni.</li>
+    <li><b>Satu titik jenuh BUS: DMI 4.0 x4 (7,88 GB/s).</b> NVMe, SATA, USB, dan LAN berbagi jalur ini;
+        PCIe 5.0 x16 justru tidak terpakai pada PC tanpa GPU diskrit.</li>
+    <li><b>Efisiensi daya berbeda meski TDP sama.</b> i5-12400 ≈180 poin/W pada 65 W, 5600G ≈139 poin/W
+        pada 76–77 W; selisih ≈29 % yang berdampak pada anggaran listrik dan panas ruang lab.</li>
+  </ol>
+</div>
+
+<!-- ============================== BAB 2 ============================== -->
+<h2 class="page-break">2. Analisis CPU dan Hasil Simulasi Instruksi</h2>
+
+<h3>2.1 Objek yang disimulasikan</h3>
+<p>Ripes menyediakan model RISC-V in-order 5-stage (IF–ID–EX–MEM–WB) yang cukup untuk memperlihatkan
+tiga fenomena yang juga terjadi pada CPU x86 modern: <i>data hazard</i>, keterbatasan ILP, dan pengaruh
+forwarding. Program uji <code>hazard_loaduse.S</code> memuat dua elemen array lalu langsung menjumlahkannya —
+pola <i>load-use</i> yang paling sering muncul pada kode pointer dan struktur data:</p>
+<pre>lw   t1, 0(t0)      # load a[0]
+lw   t2, 4(t0)      # load a[1]
+add  t3, t1, t2     # RAW terhadap t2 -> load-use hazard
+sub  t4, t3, t1     # RAW EX->EX, cukup diselesaikan forwarding
+addi t5, t4, 5</pre>
+
+<h3>2.2 Hasil: forwarding, hazard unit, dan biaya stall</h3>
+<table class="data">
+  <thead><tr><th>Model prosesor</th><th>Deskripsi</th><th class="num">Siklus</th><th class="num">Retired</th>
+      <th class="num">CPI</th><th>Nilai t3 (x28)</th></tr></thead>
+  <tr><td><code>RV32_5S</code></td><td>5-stage, forwarding + hazard unit</td><td class="num">17</td><td class="num">10</td><td class="num">1,70</td><td class="ok">33 (benar)</td></tr>
+  <tr><td><code>RV32_5S_NO_FW</code></td><td>hazard unit, tanpa forwarding (stall)</td><td class="num">28</td><td class="num">10</td><td class="num">2,80</td><td class="ok">33 (benar)</td></tr>
+  <tr class="hl"><td><code>RV32_5S_NO_HZ</code></td><td>forwarding, tanpa hazard unit</td><td class="num">10</td><td class="num">6</td><td class="num">1,67</td><td class="bad">0x1000000f (salah)</td></tr>
+  <tr><td><code>RV32_5S_NO_FW_HZ</code></td><td>tanpa forwarding &amp; hazard unit</td><td class="num">10</td><td class="num">6</td><td class="num">1,67</td><td class="bad">0x1000000f (salah)</td></tr>
+  <tr><td><code>RV32_6S_DUAL</code></td><td>6-stage dual-issue</td><td class="num">18</td><td class="num">10</td><td class="num">1,80</td><td class="ok">33 (benar)</td></tr>
+  <tr><td><code>RV32_5S</code> + NOP</td><td>perbaikan perangkat lunak (1 NOP)</td><td class="num">17</td><td class="num">11</td><td class="num">1,55</td><td class="ok">33 (benar)</td></tr>
+</table>
+<p class="small muted">Perintah: <code>ripes --mode cli --src sim/asm/hazard_loaduse.S -t asm --proc RV32_5S --all</code>.
+JSON mentah: <code>sim/reports/hazard_loaduse.*.json</code>.</p>
+
+<h3>2.3 Bukti visual hazard dan mekanisme penanganannya</h3>
+<figure>
+  <img src="diagram/pipeline-hazard.svg" alt="Timeline pipeline 5-stage dengan stall">
+  <figcaption><b>Gambar 2.</b> Timeline 5-stage dari keluaran Ripes (dirender ulang dari data mentah, bukan digambar
+  manual). Instruksi <code>add</code> menunggu satu siklus karena hasil <code>lw</code> baru tersedia setelah MEM;
+  <code>sub</code> juga menunggu karena bergantung pada <code>add</code>. Mekanisme penanganan terlihat dari
+  perbandingan dua baris berikutnya.</figcaption>
+</figure>
+
+<p><b>Forwarding adalah solusi murah.</b> Tanpa forwarding, prosesor harus menunggu hasil menulis ke register
+file: 28 siklus (CPI 2,80). Dengan forwarding, hasil diteruskan dari EX/MEM ke EX: 17 siklus (CPI 1,70).
+Selisih 11 siklus untuk 10 instruksi berarti forwarding menghemat 39 % CPI pada fragmen ini — alasan
+mengapa CPU modern tidak pernah lagi mengandalkan stall murni.</p>
+
+<p><b>Hazard unit wajib ada.</b> Model <code>NO_HZ</code> justru lebih “cepat” (10 siklus) karena tidak pernah
+menunggu, tetapi menghasilkan 0x1000000f alih-alih 33. Inilah bentuk kegagalan yang paling berbahaya:
+tidak ada error, hanya data yang salah. Pada CPU nyata, hazard unit inilah yang mengatur interlock
+antar-tahap; pada x86 efeknya sebagian besar tersembunyi oleh eksekusi <i>out-of-order</i>, tetapi
+mekanismenya identik.</p>
+
+<p><b>NOP bukan percepatan.</b> Menyisipkan satu NOP menghasilkan 17 siklus juga (CPI 1,55 karena ada
+satu instruksi ekstra). NOP hanya “mengisi” slot stall, tidak menghilangkannya. Ini penting untuk
+mahasiswa yang mengira padding manual mempercepat kode: yang mempercepat adalah forwarding, bukan NOP.</p>
+
+<h3>2.4 Batas superscalar: uji instruction-level parallelism</h3>
+<table class="data">
+  <thead><tr><th>Program</th><th>Model</th><th class="num">Siklus</th><th class="num">Retired</th><th class="num">IPC</th></tr></thead>
+  <tr><td rowspan="2">6 operasi ALU berantai (dependent)</td><td><code>RV32_5S</code></td><td class="num">15</td><td class="num">9</td><td class="num">0,60</td></tr>
+  <tr><td><code>RV32_6S_DUAL</code></td><td class="num">15</td><td class="num">9</td><td class="num">0,60</td></tr>
+  <tr><td rowspan="2">6 operasi ALU independen</td><td><code>RV32_5S</code></td><td class="num">18</td><td class="num">12</td><td class="num">0,67</td></tr>
+  <tr class="hl"><td><code>RV32_6S_DUAL</code></td><td class="num">15</td><td class="num">12</td><td class="num">0,80</td></tr>
+</table>
+<p>Dual-issue hanya membantu bila ada instruksi independen: rantai dependen tetap 15 siklus, sedangkan
+kode independen turun 18 → 15 siklus (IPC 0,67 → 0,80, +19 %). Ini menjelaskan mengapa CPU <i>superscalar</i>
+menambahkan <i>out-of-order window</i>: tanpa jendela yang cukup untuk menemukan instruksi independen,
+lebar issue tidak terpakai. Golden Cove dan Zen 3 sama-sama 6-wide di depan, tetapi memori dan
+prediksi cabang sering menjadi pembatas nyata, bukan lebar decode.</p>
+
+<h3>2.5 Dekomposisi CPI: dari 14 siklus ideal ke 17 siklus nyata</h3>
+<p>Angka 17 siklus dapat dipertanggungjawabkan bagian per bagian, bukan sekadar dikutip dari simulator.
+Untuk <i>n</i> = 10 instruksi pada pipeline 5 tahap tanpa stall, waktu eksekusi adalah
+(<i>n</i> + <i>k</i> − 1) = 14 siklus. Selisih 3 siklus berasal dari dua peristiwa yang masing-masing dapat
+dibaca langsung pada Gambar 2:</p>
+<table class="data">
+  <thead><tr><th>Komponen siklus</th><th class="num">Siklus</th><th>Bukti pada grid pipeline</th></tr></thead>
+  <tr><td>Ideal: 10 instruksi, 5 tahap</td><td class="num">14</td><td>kolom 0–13, pengisian dan pengosongan pipeline</td></tr>
+  <tr><td>Stall load-use (<code>add</code> menunggu <code>lw</code>)</td><td class="num">+1</td><td>slot <code>-</code> pada siklus 6, tahap EX <code>add</code></td></tr>
+  <tr><td>Stall dependensi <code>sub</code> → <code>add</code></td><td class="num">+0</td><td>terjadi pada siklus 6 yang sama, sehingga tumpang tindih</td></tr>
+  <tr><td>Stall <code>ecall</code> (menunggu MEM/WB)</td><td class="num">+2</td><td>slot <code>-</code> pada siklus 16 dan 17</td></tr>
+  <tr class="hl"><td>Total terukur</td><td class="num">17</td><td>CPI = 17/10 = 1,70 · IPC = 0,59</td></tr>
+</table>
+<p>Dua hal penting muncul dari dekomposisi ini. <b>Pertama</b>, dua hazard yang terjadi pada siklus yang
+sama hanya dibayar sekali — inilah alasan <i>scoreboard</i> dan <i>reservation station</i> pada CPU
+<i>out-of-order</i> bekerja: mereka mengumpulkan banyak dependensi lalu menutupinya secara bersamaan,
+bukan mengantre satu per satu. <b>Kedua</b>, pada fragmen pendek biaya prolog/epilog (14 siklus untuk
+10 instruksi) mendominasi; itu sebabnya CPI program kecil selalu di atas 1 dan tidak boleh dipakai
+untuk mengekstrapolasi throughput program besar.</p>
+
+<div class="callout key">
+  <h4>Implikasi untuk PC lab</h4>
+  <p style="margin:0">Beban kerja lab (kompilasi, browser, office) didominasi instruksi dependen dan akses memori.
+  Karena itu peningkatan IPC dari generasi ke generasi lebih ditentukan oleh kedalaman <i>out-of-order</i>,
+  kapasitas L2/L3, dan prefetcher daripada angka clock. Inilah alasan i5-12400 dengan L2 1,25 MB dan
+  L3 18 MB dapat mengungguli CPU ber-clock serupa pada beban kompilasi.</p>
+</div>
+
+<!-- ============================== BAB 3 ============================== -->
+<h2 class="page-break">3. Analisis Hierarki Memori, Cache, dan Virtual Memory</h2>
+
+<h3>3.1 Hierarki dan latensi</h3>
+<figure>
+  <img src="diagram/hierarki-memori.svg" alt="Hierarki memori dan AMAT">
+  <figcaption><b>Gambar 3.</b> Hierarki memori kedua platform. Angka latensi dalam ns dan siklus berasal dari
+  pengukuran pointer-chasing Chips and Cheese [6]; kapasitas dari dokumentasi vendor [1–5].
+  Panel kanan merangkum AMAT yang dihitung pada §3.3.</figcaption>
+</figure>
+
+<p>L1 data i5-12400 berukuran 48 KB — 50 % lebih besar dari Zen 3 — tetapi berlatensi 5 siklus versus 4.
+L2 Golden Cove 2,5× lebih besar (1,25 MB vs 512 KB) dengan tambahan 3 siklus, sedangkan L3-nya justru
+jauh lebih lambat (74 vs 54 siklus) karena ring bus harus melayani cluster E-core dan iGPU. Strategi
+Intel jelas: menutupi L3 yang lambat dengan L2 besar. Bagi PC lab, artinya <i>working set</i> hingga
+±1 MB per core berjalan nyaris tanpa penalti.</p>
+
+<h3>3.2 Eksperimen cache: kapasitas bukan satu-satunya penentu</h3>
+<p>Dua program dijalankan pada cache L1 data yang sama (32 entri × 4 word = 512 B):</p>
+<ul>
+  <li><code>cache_stream.S</code> — menjumlahkan 64 word berurutan. Setiap blok 16 B disentuh satu kali
+      (compulsory), sisanya hit.</li>
+  <li><code>cache_conflict.S</code> — dua array 16 word yang dipisahkan tepat 512 B, diakses bergantian.
+      Keduanya memetakan ke set yang sama pada cache direct-mapped.</li>
+</ul>
+
+<table class="data">
+  <thead><tr><th>Program</th><th>Asosiativitas</th><th class="num">Akses L1d</th><th class="num">Hit</th>
+      <th class="num">Miss</th><th class="num">Hit rate</th><th class="num">Cycles</th></tr></thead>
+  <tr><td rowspan="3">cache_stream (64 word)</td><td>1-way</td><td class="num">65</td><td class="num">48</td><td class="num">17</td><td class="num">73,85 %</td><td class="num">526</td></tr>
+  <tr><td>2-way</td><td class="num">65</td><td class="num">48</td><td class="num">17</td><td class="num">73,85 %</td><td class="num">526</td></tr>
+  <tr><td>fully associative</td><td class="num">65</td><td class="num">48</td><td class="num">17</td><td class="num">73,85 %</td><td class="num">526</td></tr>
+  <tr class="hl"><td rowspan="3">cache_conflict (2 × 16 word)</td><td>1-way</td><td class="num">33</td><td class="num">0</td><td class="num">33</td><td class="num bad">0 %</td><td class="num">192</td></tr>
+  <tr class="hl"><td>2-way</td><td class="num">33</td><td class="num">24</td><td class="num">9</td><td class="num ok">72,73 %</td><td class="num">192</td></tr>
+  <tr><td>fully associative</td><td class="num">33</td><td class="num">24</td><td class="num">9</td><td class="num ok">72,73 %</td><td class="num">192</td></tr>
+</table>
+<p class="small muted">Preset Ripes yang dipakai: <i>32-entry 4-word direct-mapped / 2-way set associative / fully associative</i>.
+Perintah dan JSON ada di <code>sim/run_all.sh</code> dan <code>sim/reports/cache_*.json</code>.</p>
+
+<figure class="shrink">
+  <img src="diagram/cache-mapping.svg" alt="Pemetaan direct-mapped vs 2-way">
+  <figcaption><b>Gambar 4.</b> Kedua array berukuran total 128 B, jauh di bawah kapasitas 512 B, tetapi
+  direct-mapped tetap 0 % hit. Penyebabnya <i>conflict miss</i>: alamat berbeda 512 B memiliki set index sama.</figcaption>
+</figure>
+
+<p>Kesimpulannya penting untuk analisis bottleneck: <b>kapasitas cache tidak menjamin hit rate</b>.
+Program dengan stride yang merupakan kelipatan 512 B (misalnya akses kolom matriks berukuran 512 B)
+dapat menghancurkan performa walau data muat di cache. Strategi mitigasi nyata adalah
+<i>padding</i> array, <i>loop blocking/tiling</i>, dan asosiativitas lebih tinggi — bukan sekadar membeli
+CPU dengan cache lebih besar. Beban <i>stream</i> sebagai kontrol menunjukkan ketiga konfigurasi identik,
+sehingga perbedaan pada uji konflik benar-benar disebabkan pemetaan, bukan kebisingan.</p>
+
+<h3>3.3 AMAT kuantitatif</h3>
+<p>AMAT dihitung bertingkat: <i>AMAT</i> = <i>t</i><sub>L1</sub> + <i>m</i><sub>1</sub>(<i>t</i><sub>L2</sub> + <i>m</i><sub>2</sub>(<i>t</i><sub>L3</sub> + <i>m</i><sub>3</sub>·<i>t</i><sub>DRAM</sub>)), dengan <i>m</i><sub>1..3</sub> adalah
+<i>miss rate</i> pada tingkat ke-1..3. Latensi memakai nilai ns dari [6] agar kedua CPU sebanding tanpa
+terikat clock; kolom siklus dikonversi pada 4,4 GHz.</p>
+
+<table class="data">
+  <thead><tr><th>Skenario beban</th><th class="num">Hit L1/L2/L3</th><th class="num">AMAT i5 (ns)</th>
+      <th class="num">AMAT i5 (siklus)</th><th class="num">AMAT 5600G (ns)</th><th class="num">AMAT 5600G (siklus)</th></tr></thead>
+  <tr><td>A. Office ringan (cache-friendly)</td><td class="num">95 / 85 / 90 %</td><td class="num">1,28</td><td class="num">6</td><td class="num">1,05</td><td class="num">5</td></tr>
+  <tr><td>B. Multitasking, working set &gt; cache</td><td class="num">85 / 60 / 70 %</td><td class="num">3,88</td><td class="num">17</td><td class="num">3,24</td><td class="num">14</td></tr>
+  <tr><td>C. Pola conflict 1-way (hasil uji)</td><td class="num">0 / 90 / 90 %</td><td class="num">6,17</td><td class="num">27</td><td class="num">5,04</td><td class="num">22</td></tr>
+  <tr class="hl"><td>D. Pola conflict setelah 2-way</td><td class="num">72,7 / 90 / 90 %</td><td class="num">2,38</td><td class="num">10</td><td class="num">1,95</td><td class="num">9</td></tr>
+</table>
+
+<p>Tiga kesimpulan kuantitatif. <b>Pertama</b>, pada beban ringan kedua CPU hanya berbeda 0,23 ns (≈18 %),
+karena L1 mendominasi. <b>Kedua</b>, pada beban B perbedaan melebar ke 0,64 ns (20 %) akibat L2/L3 yang
+lebih kecil pada 5600G. <b>Ketiga</b>, memperbaiki asosiativitas dari 1-way ke 2-way menurunkan AMAT
+i5 dari 6,17 ns ke 2,38 ns (turun 61 %) tanpa mengubah kapasitas — bukti bahwa keputusan pemetaan
+perangkat lunak dapat lebih menentukan daripada spesifikasi perangkat keras.</p>
+
+<h3>3.4 Virtual memory: FIFO versus LRU</h3>
+<p>Page replacement diuji dengan skrip deterministik pada tiga pola referensi (halaman 4 KiB, 4 frame).
+Pola <i>hot-cold</i> merepresentasikan PC lab multitasking: halaman 1–3 (tab e-learning, editor, shell)
+dipakai berulang, sementara halaman 4–8 adalah streaming dari proses latar (build, salin file, video call).</p>
+
+<table class="data">
+  <thead><tr><th>Trace</th><th class="num">Frame</th><th class="num">Fault FIFO</th><th class="num">Fault LRU</th><th>Catatan</th></tr></thead>
+  <tr class="hl"><td>Hot set + stream (20 referensi)</td><td class="num">4</td><td class="num bad">14 (hit 30 %)</td><td class="num ok">8 (hit 60 %)</td><td>LRU menghemat 6 fault (−43 %)</td></tr>
+  <tr><td>Belady anomaly (12 referensi)</td><td class="num">3</td><td class="num">9</td><td class="num">10</td><td>pada 3 frame LRU sedikit lebih buruk</td></tr>
+  <tr><td>Belady anomaly (12 referensi)</td><td class="num">4</td><td class="num bad">10</td><td class="num ok">8</td><td>FIFO bertambah buruk dengan frame lebih banyak</td></tr>
+  <tr><td>Sequential scan (12 halaman unik)</td><td class="num">4</td><td class="num">12</td><td class="num">12</td><td>tanpa reuse, kedua algoritma sama</td></tr>
+</table>
+
+<figure>
+  <img src="diagram/lru-fifo.svg" alt="Perbandingan FIFO dan LRU">
+  <figcaption><b>Gambar 5.</b> Setelah referensi ke-9, FIFO telah membuang halaman hot 1–3 karena paling awal
+  masuk, sedangkan LRU mempertahankannya. Inilah sumber selisih 6 page fault.</figcaption>
+</figure>
+
+<p>Pola Belady membuktikan anomali klasik FIFO: menambah frame dari 3 ke 4 justru menaikkan fault 9 → 10,
+sesuatu yang tidak mungkin terjadi pada LRU (10 → 8). Namun pada trace streaming murni keduanya sama-sama
+12 fault, sehingga klaim “LRU selalu lebih baik” tidak tepat: keunggulan LRU bergantung pada lokalitas
+temporal. Dampaknya besar secara absolut — dengan biaya <i>page-in</i> NVMe 100 µs, EMAT turun dari
+70 µs menjadi 40 µs per referensi (Tabel 6).</p>
+
+<table class="data">
+  <thead><tr><th>Trace / algoritma</th><th class="num">Fault rate p</th><th class="num">AMAT (ns)</th><th class="num">EMAT = (1−p)·AMAT + p·100 µs</th></tr></thead>
+  <tr><td>Hot-cold · FIFO</td><td class="num">0,70</td><td class="num">1,28</td><td class="num">70.000 ns</td></tr>
+  <tr class="hl"><td>Hot-cold · LRU</td><td class="num">0,40</td><td class="num">1,28</td><td class="num ok">40.001 ns</td></tr>
+  <tr><td>Belady 4 frame · FIFO</td><td class="num">0,83</td><td class="num">1,28</td><td class="num">83.334 ns</td></tr>
+  <tr><td>Belady 4 frame · LRU</td><td class="num">0,67</td><td class="num">1,28</td><td class="num">66.667 ns</td></tr>
+</table>
+<p class="small muted">Biaya layanan page fault 100 µs adalah asumsi konservatif untuk NVMe acak 4 KiB + penanganan kernel;
+angka ini dapat diganti dengan hasil pengukuran lab tanpa mengubah struktur perhitungan.</p>
+
+<!-- ============================== BAB 4 ============================== -->
+<h2 class="page-break">4. Pemetaan Sistem BUS, I/O, dan Akselerator AI</h2>
+
+<h3>4.1 Anggaran lane dan bandwidth</h3>
+<p>Platform Alder Lake memisahkan jalur berbandwidth tinggi (PCIe 5.0 x16 dan PCIe 4.0 x4 dari CPU)
+dari jalur periferal melalui DMI 4.0 x4 ke PCH. Platform AM4 pada 5600G berbeda secara mendasar:
+seluruh jalur CPU hanya PCIe 3.0, dan B550 sendiri menyediakan 10 lane PCIe 3.0. Karena 5600G tidak
+memiliki lane Gen4, keunggulan Gen4 B550 tidak dapat dipakai.</p>
+
+<table class="data">
+  <thead><tr><th>Link</th><th class="num">Bandwidth efektif</th><th>Pemakaian pada PC lab</th></tr></thead>
+  <tr><td>DDR4-3200 dual-channel</td><td class="num">51,20 GB/s</td><td>CPU + iGPU (UMA), dibagi bersama</td></tr>
+  <tr><td>DDR5-4800 dual-channel</td><td class="num">76,80 GB/s</td><td>opsional pada B660; tidak dipakai konfigurasi acuan</td></tr>
+  <tr><td>PCIe 5.0 x16 (CPU)</td><td class="num">63,02 GB/s</td><td>idle — tidak ada GPU diskrit di PC lab</td></tr>
+  <tr><td>PCIe 4.0 x16</td><td class="num">31,51 GB/s</td><td>tidak relevan tanpa GPU diskrit</td></tr>
+  <tr class="hl"><td>PCIe 4.0 x4 (NVMe CPU)</td><td class="num">7,88 GB/s</td><td>satu-satunya jalur storage cepat; tidak berbagi DMI</td></tr>
+  <tr><td>PCIe 3.0 x4 (NVMe 5600G)</td><td class="num">3,94 GB/s</td><td>setengah dari platform Intel</td></tr>
+  <tr class="hl"><td>DMI 4.0 x4 (CPU↔PCH)</td><td class="num">7,88 GB/s</td><td>dipakai bersama SATA, USB, LAN, Wi-Fi, slot PCH</td></tr>
+  <tr><td>SATA 6 Gb/s</td><td class="num">0,60 GB/s</td><td>HDD/SSD lama, optical drive</td></tr>
+  <tr><td>USB 3.2 Gen 1 / Gen 2 / Gen 2x2</td><td class="num">0,50 / 1,23 / 2,46 GB/s</td><td>flashdisk, webcam, dock, proyektor</td></tr>
+  <tr><td>USB4 / Thunderbolt 3</td><td class="num">4,92 GB/s</td><td>tidak tersedia native pada B660/B550</td></tr>
+</table>
+<p class="small muted">Perhitungan: PCIe memakai encoding 128b/130b; SATA dan USB 3.2 Gen 1 memakai 8b/10b.
+Skrip: <code>sim/analyze.py</code> → <code>sim/reports/bus_bandwidth.csv</code>.</p>
+
+<figure>
+  <img src="diagram/bus-budget.svg" alt="Anggaran bandwidth tiap link">
+  <figcaption><b>Gambar 6.</b> Skala bandwidth tiap link pada skala yang sama. Jalur CPU (DDR, PCIe) berada
+  jauh di atas garis DMI, sehingga seluruh periferal PCH — SATA, USB, LAN, Wi-Fi, dan slot ekspansi —
+  berbagi satu anggaran 7,88 GB/s.</figcaption>
+</figure>
+
+<h3>4.2 Analisis bottleneck BUS</h3>
+<p>Pada PC lab, beban I/O yang realistis adalah: satu NVMe sistem, satu SSD SATA untuk image lab,
+webcam USB, dan sinkronisasi file. Bila NVMe berada di slot M.2 yang terhubung CPU (umumnya M2_1),
+lalu lintas storage tidak melewati DMI sehingga USB dan LAN mendapat jalur penuh. Sebaliknya, bila NVMe
+dipasang pada slot M.2 kedua yang berasal dari PCH, ketiga perangkat berbagi 7,88 GB/s yang sama.</p>
+
+<div class="callout warn">
+  <h4>Bottleneck utama: DMI 4.0 x4</h4>
+  <p style="margin:0">Satu NVMe Gen4 x4 secara teori mampu menghabiskan seluruh DMI (7,88 GB/s). Menambah
+  clone/backup SATA (0,6 GB/s) dan webcam 4K (≈0,06 GB/s) membuat antrean di DMI, bukan di perangkat.
+  Gejala di lab: kecepatan salin file turun drastis saat banyak PC melakukan imaging serentak.
+  Mitigasi: tempatkan NVMe utama pada M.2 CPU-attached, batasi imaging serentak, dan pertimbangkan
+  link 2,5 GbE (0,31 GB/s) yang jauh di bawah kapasitas DMI sehingga tidak pernah menjadi penyebab.</p>
+</div>
+
+<h3>4.2.1 Contoh kuantitatif: menyalin image 50 GB</h3>
+<p>Anggaran di atas dapat diterjemahkan menjadi waktu nyata: menyalin image praktikum 50 GB dari server
+ke NVMe lokal sementara SSD SATA melakukan mirror.</p>
+<table class="data">
+  <thead><tr><th>Penempatan NVMe</th><th>Jalur pembatas</th><th class="num">Throughput efektif</th>
+      <th class="num">Waktu salin 50 GB</th></tr></thead>
+  <tr><td>M.2 CPU-attached (Gen4 x4)</td><td>NVMe sendiri, 7,88 GB/s</td><td class="num">7,88 GB/s</td><td class="num">6,3 s</td></tr>
+  <tr class="hl"><td>M.2 dari PCH, bersama SATA</td><td>DMI 7,88 GB/s dibagi dua aliran (permintaan 8,48)</td>
+      <td class="num">7,32 / 0,56 GB/s</td><td class="num">6,8 s</td></tr>
+  <tr><td>Platform 5600G (Gen3 x4)</td><td>NVMe 3,94 GB/s</td><td class="num">3,94 GB/s</td><td class="num">12,7 s</td></tr>
+</table>
+<p class="small muted" style="margin:0 0 1mm">Waktu dari bandwidth teoretis; NVMe nyata menulis 3–5 GB/s.</p>
+
+<p>Sisi CPU juga menyisakan pemborosan: 63 GB/s PCIe 5.0 x16 tidak terpakai tanpa GPU diskrit, sehingga
+lebih baik dialihkan ke dua NVMe Gen4 x4 (bifurkasi x4/x4) agar keduanya membaca paralel.</p>
+
+<h3>4.3 iGPU sebagai akselerator komputasi heterogen</h3>
+<p>Kedua sistem tidak memiliki NPU; akselerator yang tersedia hanyalah iGPU yang berbagi DRAM dengan CPU
+(<i>Unified Memory Architecture</i>). Throughput FP32 teoretis dihitung dari jumlah lane dan clock:</p>
+<ul>
+  <li>UHD 730: 24 EU × 8 lane × 2 FLOP × 1,45 GHz ≈ <b>557 GFLOPS FP32</b></li>
+  <li>Vega 7: 448 shader × 2 FLOP × 1,9 GHz ≈ <b>1.702 GFLOPS FP32</b> (≈3,1× Intel)</li>
+</ul>
+<p>Namun untuk inferensi, angka TFLOPS menyesatkan. Dekode LLM bersifat <i>memory-bound</i>: setiap token
+membaca seluruh bobot model. Dengan bandwidth 51,2 GB/s, batas atas laju dekode adalah:</p>
+<table class="data">
+  <thead><tr><th>Model</th><th class="num">Presisi</th><th class="num">Ukuran bobot</th><th class="num">Batas teoretis token/detik</th></tr></thead>
+  <tr><td>3 miliar parameter</td><td class="num">INT8</td><td class="num">3 GB</td><td class="num">≈17</td></tr>
+  <tr><td>7 miliar parameter</td><td class="num">INT8</td><td class="num">7 GB</td><td class="num">≈7,3</td></tr>
+  <tr><td>7 miliar parameter</td><td class="num">FP16</td><td class="num">14 GB</td><td class="num">≈3,7</td></tr>
+</table>
+<p>Karena iGPU dan CPU memakai DRAM yang sama, memindahkan inferensi ke iGPU tidak menambah bandwidth,
+hanya menambah ALU: untuk model kecil CPU dengan AVX2 sering setara, dan keduanya tetap dibatasi
+51,2 GB/s. Karena itu PC lab tanpa NPU/VRAM tidak layak untuk model &gt;7 miliar parameter, dan format
+INT8 memberi percepatan 2× dibanding FP16 murni dari penghematan bandwidth. Perangkat lunak tersedia:
+OpenVINO (Intel), DirectML/ONNX Runtime (keduanya), serta llama.cpp untuk CPU+iGPU.</p>
+
+<h3>4.4 Rekomendasi konfigurasi</h3>
+<ol class="keep" style="margin-bottom:0">
+  <li>NVMe sistem pada M.2 CPU-attached (Gen4 x4); slot PCH hanya untuk drive sekunder.</li>
+  <li>Aktifkan mode AHCI/NVMe yang benar dan pastikan tidak ada SATA yang di-<i>remap</i> ke lane M.2.</li>
+  <li>Untuk imaging lab, jadwalkan bergiliran atau gunakan multicast agar DMI dan jaringan tidak jenuh.</li>
+  <li>PC tanpa GPU diskrit: jangan belanja lane x16; alokasikan anggaran ke kapasitas RAM (16 GB → 32 GB)
+      karena working set browser + IDE sudah melewati L3 18 MB.</li>
+</ol>
+
+<!-- ============================== BAB 5 ============================== -->
+<h2 class="page-break">5. Audit Keamanan Perangkat Keras dan Efisiensi Daya</h2>
+
+<h3>5.1 Permukaan serangan tingkat arsitektur</h3>
+<p>PC lab adalah target menarik: banyak pengguna, BIOS jarang diperbarui, dan perangkat USB bebas
+dicabut-pasang. Tiga kelas serangan yang relevan dengan arsitektur:</p>
+<ul>
+  <li><b>Side-channel cache (Spectre/Meltdown, MDS).</b> Eksekusi spekulatif dapat meninggalkan jejak
+      di cache yang dapat diukur penyerang. Uji conflict pada §3.2 memperlihatkan mekanismenya secara
+      konkret: waktu akses satu set cache membocorkan alamat yang diakses proses lain. Mitigasi:
+      <i>constant-time code</i>, KPTI, IBRS/eIBRS, dan pembatasan proses lintas-tenant.</li>
+  <li><b>Rantai boot.</b> Tanpa Secure Boot, bootloader dapat diganti untuk memuat <i>rootkit</i> yang
+      tidak terlihat sistem operasi. Secure Boot memverifikasi tanda tangan setiap tahap (DXE → bootloader → kernel).</li>
+  <li><b>Penyimpanan kunci.</b> TPM 2.0 menyimpan kunci pengukuran dan dapat mengikat disk encryption
+      (BitLocker/LUKS dengan TPM) sehingga disk yang dicuri tidak dapat dibuka di mesin lain.</li>
+</ul>
+
+<h3>5.2 TPM 2.0 dan Secure Boot pada kedua platform</h3>
+<table class="data">
+  <thead><tr><th style="width:18%">Kontrol</th><th style="width:25%">i5-12400 + B660</th><th style="width:25%">Ryzen 5 5600G + B550</th><th style="width:32%">Risiko bila tidak aktif</th></tr></thead>
+  <tr><td>TPM 2.0</td><td>Intel PTT (fTPM di firmware)</td><td>AMD fTPM (AGESA)</td><td>kunci disk tidak terikat platform; measurable boot hilang</td></tr>
+  <tr><td>Secure Boot</td><td>UEFI + key Microsoft/OEM</td><td>UEFI + key Microsoft/OEM</td><td>bootkit, USB live OS tanpa otorisasi</td></tr>
+  <tr><td>Enkripsi memori</td><td>tidak tersedia pada SKU non-vPro</td><td>tidak tersedia</td><td>serangan cold-boot / DMA membaca DRAM</td></tr>
+  <tr><td>IOMMU / VT-d</td><td>didukung chipset, harus diaktifkan</td><td>AMD-Vi, harus diaktifkan</td><td>DMA attack dari perangkat PCIe/USB4</td></tr>
+</table>
+<p>Keduanya memakai <i>firmware TPM</i>, bukan chip TPM diskrit. fTPM bergantung pada integritas firmware
+dan memiliki serangan <i>fault injection</i> yang terdokumentasi; untuk workstation data sensitif
+(kasus Kelompok 8) TPM diskrit lebih tepat. Untuk PC lab, fTPM + Secure Boot + password BIOS sudah
+menaikkan biaya serangan secara signifikan dan wajib diaktifkan pada image lab.</p>
+
+<h3>5.3 Biaya kinerja mitigasi</h3>
+<p>Mitigasi Spectre tidak gratis. Pada beban syscall-heavy (kompilasi, kontainer), IBRS dan retpoline
+dapat menurunkan performa 5–15 %; <i>enhanced IBRS</i> menekan biaya itu pada CPU modern. Karena
+itu audit daya harus memisahkan “daya untuk kerja” dan “daya untuk mitigasi”: PC lab yang menjalankan
+banyak kontainer akan lebih boros secara absolut meski TDP sama.</p>
+
+<h3>5.4 Efisiensi daya dan performance-per-watt</h3>
+<table class="data">
+  <thead><tr><th>Metrik</th><th class="num">i5-12400</th><th class="num">Ryzen 5 5600G</th><th>Sumber</th></tr></thead>
+  <tr><td>Cinebench R23 multi-core</td><td class="num">11.119–12.458</td><td class="num">10.551–10.860</td><td>[7][8][9]</td></tr>
+  <tr><td>Daya paket saat CB R23</td><td class="num">65–66 W</td><td class="num">76–77 W</td><td>[7][10]</td></tr>
+  <tr class="hl"><td>Performance-per-watt (poin/W)</td><td class="num ok">≈168–189</td><td class="num">≈137–141</td><td>dihitung</td></tr>
+  <tr><td>Daya idle sistem</td><td class="num">≈30–35 W</td><td class="num">≈35–37 W</td><td>[11]</td></tr>
+  <tr><td>Batas daya</td><td class="num">PBP 65 W · MTP 117 W (56 s)</td><td class="num">TDP 65 W · PPT 88 W</td><td>[1][3]</td></tr>
+</table>
+<p>Dengan mengambil titik tengah, i5-12400 menghasilkan ≈180 poin/W sedangkan 5600G ≈139 poin/W —
+keunggulan ≈29 %. Penyebabnya bukan litografi (keduanya 7 nm kelas), melainkan strategi daya:
+Intel membatasi paket di 65 W pada beban all-core sehingga efisiensi naik, sedangkan 5600G menarik
+76–77 W untuk performa yang lebih rendah. Perbedaan ini relevan untuk lab: 20 PC × 65 W + monitor 25 W
+= 1,8 kW; dalam 8 jam pemakaian ≈14,4 kWh (≈Rp24.500 per hari pada tarif Rp1.700/kWh). Memilih platform
+yang 11 W lebih boros per unit menambah ≈1,8 kWh/hari untuk 20 unit — kecil per PC, tetapi signifikan
+dalam anggaran listrik tahunan.</p>
+
+<h3>5.5 Anggaran daya dan panas laboratorium (20 PC)</h3>
+<p>Angka per-CPU baru bermakna bila dikalikan skala ruang lab. Asumsi: 20 unit PC, monitor 25 W per unit,
+pemakaian 8 jam per hari, 250 hari efektif per tahun, tarif listrik Rp1.700/kWh.</p>
+<table class="data">
+  <thead><tr><th>Parameter</th><th class="num">20 PC Intel i5-12400</th><th class="num">20 PC Ryzen 5 5600G</th><th class="num">Selisih</th></tr></thead>
+  <tr><td>Daya paket saat beban penuh (per unit)</td><td class="num">65 W</td><td class="num">76,5 W</td><td class="num">+11,5 W</td></tr>
+  <tr><td>Daya sistem + monitor (per unit)</td><td class="num">90 W</td><td class="num">101,5 W</td><td class="num">+11,5 W</td></tr>
+  <tr><td>Beban listrik seluruh lab</td><td class="num">1,80 kW</td><td class="num">2,03 kW</td><td class="num">+0,23 kW</td></tr>
+  <tr><td>Energi per hari (8 jam)</td><td class="num">14,4 kWh</td><td class="num">16,2 kWh</td><td class="num">+1,8 kWh</td></tr>
+  <tr><td>Energi per tahun (250 hari)</td><td class="num">3.600 kWh</td><td class="num">4.060 kWh</td><td class="num">+460 kWh</td></tr>
+  <tr class="hl"><td>Biaya listrik per tahun (Rp1.700/kWh)</td><td class="num">Rp6,12 juta</td><td class="num">Rp6,90 juta</td><td class="num">+Rp0,78 juta</td></tr>
+  <tr><td>Panas yang harus dibuang AC</td><td class="num">1.800 W</td><td class="num">2.030 W</td><td class="num">+230 W</td></tr>
+</table>
+<p>Selisih 230 W setara ±785 BTU/jam, yaitu sekitar 0,07 ton pendinginan — kecil per ruangan, tetapi
+menentukan bila ruang lab tidak ber-AC dan suhu ruang naik 1–2 °C pada jam praktikum terpadat.
+Kesimpulan praktisnya: pada kelas harga ini, platform yang lebih efisien menghemat ±Rp0,78 juta listrik
+per tahun untuk 20 unit, dan jumlah itu lebih besar daripada selisih harga kedua CPU di pasaran.
+Angka ini juga menjelaskan mengapa penggantian ke CPU ber-TDP 125 W pada PC lab tanpa beban berat
+justru pemborosan: biaya daya naik mendekati dua kali tanpa kenaikan pengalaman pengguna.</p>
+
+<div class="callout key">
+  <h4>Audit minimum satu halaman untuk pengelola lab</h4>
+  <ol style="margin:0">
+    <li>Aktifkan Secure Boot, TPM 2.0 (PTT/fTPM), dan VT-d/IOMMU di BIOS; kunci dengan password supervisor.</li>
+    <li>Perbarui mikrokode/BIOS setiap kuartal — mitigasi side-channel sebagian besar didistribusikan lewat sana.</li>
+    <li>Batasi boot dari USB; jika lab butuh live USB, gunakan allow-list, bukan menonaktifkan Secure Boot permanen.</li>
+    <li>Ukur daya idle dan beban dengan wattmeter; target &lt;40 W idle per PC dan &lt;80 W saat kompilasi.</li>
+    <li>Catat konfigurasi (RAM, NVMe, slot M.2) di inventaris agar analisis bottleneck dapat diulang.</li>
+  </ol>
+</div>
+
+<!-- ============================== BAB 6 ============================== -->
+<h2 class="page-break">6. Daftar Pustaka</h2>
+<ol class="refs">
+  <li>Intel Corporation, “Intel® Core™ i5-12400 Processor (18M Cache, up to 4.40 GHz) — Product Specifications.”
+      [Online]. Available: https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html</li>
+  <li>Intel Corporation, “Intel® B660 Chipset — Product Specifications,” dan <i>B660 Chipset Brief</i>.
+      [Online]. Available: https://www.intel.com/content/www/us/en/products/sku/218832/intel-b660-chipset/specifications.html</li>
+  <li>AMD, “AMD Ryzen™ 5 5600G — Specifications.” [Online]. Available: https://www.amd.com/en/product/11176</li>
+  <li>WikiChip, “AMD Ryzen 5 5600G — Cezanne.” [Online]. Available: https://en.wikichip.org/wiki/amd/ryzen_5/5600g</li>
+  <li>TechPowerUp, “Intel Core i5-12400” dan “AMD Ryzen 5 5600G” CPU Database.
+      [Online]. Available: https://www.techpowerup.com/cpu-specs/core-i5-12400.c2549 · https://www.techpowerup.com/cpu-specs/ryzen-5-5600g.c2471</li>
+  <li>C. Lam, “Gracemont: Revenge of the Atom Cores,” <i>Chips and Cheese</i>, 21 Des. 2021 (tabel latensi
+      Golden Cove vs Zen 3). [Online]. Available: https://old.chipsandcheese.com/2021/12/21/gracemont-revenge-of-the-atom-cores/</li>
+  <li>B. Justice, “Intel Core i5-12400 CPU Performance Review — Power and Temperature,” <i>TheFPSReview</i>, 22 Feb. 2022.
+      [Online]. Available: https://www.thefpsreview.com/2022/02/22/intel-core-i5-12400-cpu-performance-review/9/</li>
+  <li>B. Justice, “AMD Ryzen 5 5600G APU Performance Review — Power and Temperature,” <i>TheFPSReview</i>, 17 Mar. 2022.
+      [Online]. Available: https://www.thefpsreview.com/2022/03/17/amd-ryzen-5-5600g-apu-performance-review/8/</li>
+  <li>Hardwareluxx, “Core i5-12400 im Test — Cinebench R23,” 7 Jan. 2022; Notebookcheck, “AMD Ryzen 5 5600G — Benchmarks.”
+      [Online]. Available: https://www.hardwareluxx.de/ · https://www.notebookcheck.com/AMD-Ryzen-5-5600G-Prozessor-Benchmarks-und-Specs.598094.0.html</li>
+  <li>KitGuru, “Intel Core i5-13400 retail sample outperforms i5-12400” (daya CB R23 i5-12400 = 66 W), 12 Des. 2022.
+      [Online]. Available: https://www.kitguru.net/components/cpu/joao-silva/intel-core-i5-13400-retail-sample-outperforms-i5-12400-by-up-to-30/</li>
+  <li>PC Watch, “Ryzen 7 5700G / Ryzen 5 5600G review — system power,” 3 Agu. 2021.
+      [Online]. Available: https://pc.watch.impress.co.jp/docs/column/hothot/1341994.html</li>
+  <li>M. Bopet, “Ripes: A Visual Computer Architecture Simulator,” versi 2.3.1.
+      [Online]. Available: https://github.com/mortbopet/Ripes</li>
+  <li>L. Hardiyanti, <i>Panduan Proyek Akhir (UAS) — Organisasi dan Arsitektur Komputer</i>, Program Studi Informatika,
+      FITK UIN Siber Syekh Nurjati Cirebon, 2025/2026.</li>
+</ol>
+
+<h2>Lampiran A — Reproduksi dan Artefak</h2>
+<pre style="font-size:7.5pt;line-height:1.2"># 1. Semua pengukuran Ripes (JSON + laporan teks)
+bash sim/run_all.sh
+# 2. Perhitungan AMAT, FIFO/LRU, EMAT, bandwidth
+python3 sim/analyze.py
+# 3. Diagram (SVG dibuat sendiri; pipeline dirender dari data Ripes)
+python3 docs/diagram/build_diagrams.py     # blok, hierarki, cache, FIFO/LRU, BUS
+python3 docs/diagram/chart_build.py        # grafik batang untuk salindia
+python3 sim/make_pipeline_svg.py           # timeline pipeline dari JSON Ripes
+# 4. Sumber Draw.io (dapat diedit di app.diagrams.net)
+python3 docs/diagram/svg_to_drawio.py      # SVG -> .drawio, tiap kotak/label/garis jadi shape asli
+# 5. Buku kerja perhitungan (Google Sheets: File > Import)
+uv run --with openpyxl python3 docs/sheets/build_workbook.py
+# 6. PDF laporan & salindia
+bash docs/build.sh</pre>
+<p class="small">Artefak utama: <code>sim/reports/summary.csv</code> (matriks simulasi),
+<code>sim/reports/amat.csv</code>, <code>sim/reports/page_fifo_lru.csv</code>,
+<code>sim/reports/emat.csv</code>, <code>sim/reports/bus_bandwidth.csv</code>, serta
+<code>sim/reports/*.json</code> dan <code>*.txt</code> sebagai bukti mentah Ripes.
+Seluruh program <code>.S</code> dihasilkan ulang secara deterministik oleh <code>sim/gen_asm.py</code>.
+Tidak ada gambar yang disalin dari internet: setiap diagram dibuat sendiri dan tersedia sebagai
+berkas Draw.io asli di <code>docs/diagram/drawio/*.drawio</code> (85–155 shape per diagram, dapat
+dibuka dan diedit di app.diagrams.net, bukan bitmap). Perhitungan cache, AMAT, FIFO/LRU, bandwidth,
+dan daya tersedia sebagai buku kerja berformula di
+<code>docs/sheets/Kelompok3_OAK_Perhitungan.xlsx</code> (kompatibel Google Sheets).</p>
+
+<p class="footnote">Keterbatasan yang diakui: (1) Ripes memodelkan RISC-V, bukan x86, sehingga angka siklus
+tidak dapat dibandingkan langsung dengan i5-12400/5600G; (2) simulasi cache Ripes tidak memengaruhi waktu
+pipeline, jadi hit rate dipakai sebagai masukan AMAT, bukan pengganti pengukuran waktu; (3) latensi cache/DRAM
+diambil dari literatur pihak ketiga dan dapat berbeda pada unit lab; (4) spesifikasi perangkat adalah data
+vendor dan perlu diverifikasi ulang dengan checklist §1.4.</p>
+
+</body>
+</html>

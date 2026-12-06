@@ -1,0 +1,48 @@
+{
+    "# instructions retired": 12,
+    "CPI": 1.5,
+    "IPC": 0.6666666666666666,
+    "cycles": 18,
+    "execution time (ms)": 1,
+    "pipeline": "\t0\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t12\t13\t14\t15\t16\t17\t18\t\naddi x5 x0 3\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\naddi x6 x5 1\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\t\t\t\t\naddi x7 x5 2\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\t\t\t\naddi x28 x5 3\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\t\t\naddi x29 x5 4\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\t\naddi x30 x5 5\t\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\naddi x31 x5 6\t\t\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\nadd x10 x6 x7\t\t\t\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\nadd x11 x28 x29\t\t\t\t\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\nadd x12 x30 x31\t\t\t\t\t\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\naddi x17 x0 10\t\t\t\t\t\t\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\necall\t\t\t\t\t\t\t\t\t\t\t\tIF\tID\tEX\t-\t-\tMEM\tWB\t\t\n",
+    "registers": {
+        "x0": 0,
+        "x1": 0,
+        "x10": 9,
+        "x11": 13,
+        "x12": 17,
+        "x13": 0,
+        "x14": 0,
+        "x15": 0,
+        "x16": 0,
+        "x17": 10,
+        "x18": 0,
+        "x19": 0,
+        "x2": 0,
+        "x20": 0,
+        "x21": 0,
+        "x22": 0,
+        "x23": 0,
+        "x24": 0,
+        "x25": 0,
+        "x26": 0,
+        "x27": 0,
+        "x28": 6,
+        "x29": 7,
+        "x3": 0,
+        "x30": 8,
+        "x31": 9,
+        "x4": 0,
+        "x5": 3,
+        "x6": 4,
+        "x7": 5,
+        "x8": 0,
+        "x9": 0
+    },
+    "runinfo": {
+        "ISA extensions": [
+        ],
+        "processor": "RV32_5S",
+        "source file": "/home/bratayudha/Projects/UTSOAKA/sim/asm/ilp_independent.S"
+    }
+}

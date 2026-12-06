@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="286" viewBox="0 0 940 286" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Bandwidth tiap link">
+<rect width="940" height="286" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7c"/></marker></defs>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2d3d" text-anchor="start">Bandwidth tiap link (GB/s) vs batas DMI 4.0 x4</text>
+<text x="238" y="62" font-size="12" font-weight="400" fill="#1f2d3d" text-anchor="end">DDR4-3200 dual</text>
+<rect x="250" y="50" width="453.5" height="16" fill="#dff0da" stroke="#b8c4d0" stroke-width="0.8"/>
+<text x="711.4857142857143" y="62" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="start">51.20</text>
+<text x="238" y="88" font-size="12" font-weight="400" fill="#1f2d3d" text-anchor="end">PCIe 5.0 x16</text>
+<rect x="250" y="76" width="558.2" height="16" fill="#eef2f6" stroke="#b8c4d0" stroke-width="0.8"/>
+<text x="816.1771428571429" y="88" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="start">63.02</text>
+<text x="238" y="114" font-size="12" font-weight="400" fill="#1f2d3d" text-anchor="end">PCIe 4.0 x4 NVMe</text>
+<rect x="250" y="102" width="69.8" height="16" fill="#dbe7f3" stroke="#b8c4d0" stroke-width="0.8"/>
+<text x="327.7942857142857" y="114" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="start">7.88</text>
+<text x="238" y="140" font-size="12" font-weight="400" fill="#1f2d3d" text-anchor="end">PCIe 3.0 x4 NVMe</text>
+<rect x="250" y="128" width="34.9" height="16" fill="#dbe7f3" stroke="#b8c4d0" stroke-width="0.8"/>
+<text x="292.89714285714285" y="140" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="start">3.94</text>
+<text x="238" y="166" font-size="12" font-weight="400" fill="#1f2d3d" text-anchor="end">DMI 4.0 x4</text>
+<rect x="250" y="154" width="69.8" height="16" fill="#f3d9d5" stroke="#b8c4d0" stroke-width="0.8"/>
+<text x="327.7942857142857" y="166" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="start">7.88</text>
+<text x="238" y="192" font-size="12" font-weight="400" fill="#1f2d3d" text-anchor="end">USB 3.2 Gen 2x2</text>
+<rect x="250" y="180" width="21.8" height="16" fill="#f6e3bd" stroke="#b8c4d0" stroke-width="0.8"/>
+<text x="279.78857142857146" y="192" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="start">2.46</text>
+<text x="238" y="218" font-size="12" font-weight="400" fill="#1f2d3d" text-anchor="end">SATA 6 Gb/s</text>
+<rect x="250" y="206" width="5.3" height="16" fill="#f6e3bd" stroke="#b8c4d0" stroke-width="0.8"/>
+<text x="264" y="218" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="start">0.60</text>
+<text x="238" y="244" font-size="12" font-weight="400" fill="#1f2d3d" text-anchor="end">LAN 2.5 GbE</text>
+<rect x="250" y="232" width="2.7" height="16" fill="#f6e3bd" stroke="#b8c4d0" stroke-width="0.8"/>
+<text x="264" y="244" font-size="11" font-weight="600" fill="#1f2d3d" text-anchor="start">0.31</text>
+<line x1="319.8" y1="38" x2="319.8" y2="258" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="700" y="46" font-size="11.5" font-weight="600" fill="#8e2b20" text-anchor="start">batas DMI 7,88 GB/s</text>
+<text x="24" y="272" font-size="11" font-weight="400" fill="#5b6b7c" text-anchor="start">Satu NVMe Gen4 x4 sudah menghabiskan seluruh anggaran periferal PCH.</text>
+</svg>

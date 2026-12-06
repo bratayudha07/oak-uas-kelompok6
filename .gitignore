@@ -1,0 +1,27 @@
+# macOS / Windows noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+uv.lock
+
+# Ripes crash dumps (the L1-cache CLI teardown aborts after writing its report)
+*.core
+core
+core.*
+
+# LibreOffice / Office lock files
+.~lock.*#
+~$*
+
+# temporary renders
+/tmp/
+*.tmp
+
+# Brief from the lecturer is not redistributed in this public repo
+Panduan Proyek Akhir (UAS) - Organisasi dan Arsitektur Komputer.pdf

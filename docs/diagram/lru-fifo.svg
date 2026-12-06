@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Perbandingan FIFO dan LRU">
+<rect width="900" height="350" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7c"/></marker></defs>
+<text x="24" y="28" font-size="14" font-weight="700" fill="#1f2d3d" text-anchor="start">FIFO vs LRU pada beban multitasking: hot page dibuang FIFO</text>
+<text x="24" y="46" font-size="10" font-weight="400" fill="#5b6b7c" text-anchor="start">Trace 20 referensi, 4 frame 4 KiB; halaman 1–3 = tab e-learning, editor, shell (hot); 4–8 = streaming background.</text>
+<text x="60" y="92" font-size="13" font-weight="700" fill="#c0392b" text-anchor="start">FIFO</text>
+<text x="60" y="110" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="start">evict halaman paling lama masuk</text>
+<rect x="60" y="126" width="80" height="56" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="100" y="150" font-size="8" font-weight="400" fill="#5b6b7c" text-anchor="middle">frame 0</text>
+<text x="100" y="172" font-size="11" font-weight="700" fill="#1f2d3d" text-anchor="middle">page 2</text>
+<rect x="152" y="126" width="80" height="56" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="192" y="150" font-size="8" font-weight="400" fill="#5b6b7c" text-anchor="middle">frame 1</text>
+<text x="192" y="172" font-size="11" font-weight="700" fill="#1f2d3d" text-anchor="middle">page 3</text>
+<rect x="244" y="126" width="80" height="56" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="284" y="150" font-size="8" font-weight="400" fill="#5b6b7c" text-anchor="middle">frame 2</text>
+<text x="284" y="172" font-size="11" font-weight="700" fill="#1f2d3d" text-anchor="middle">page 4</text>
+<rect x="336" y="126" width="80" height="56" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="376" y="150" font-size="8" font-weight="400" fill="#5b6b7c" text-anchor="middle">frame 3</text>
+<text x="376" y="172" font-size="11" font-weight="700" fill="#1f2d3d" text-anchor="middle">page 5</text>
+<text x="60" y="208" font-size="8.5" font-weight="400" fill="#5b6b7c" text-anchor="start">setelah referensi ke-9 (halaman 1)</text>
+<text x="60" y="232" font-size="11" font-weight="700" fill="#c0392b" text-anchor="start">14 fault · hit 30 %</text>
+<text x="510" y="92" font-size="13" font-weight="700" fill="#2e6b24" text-anchor="start">LRU</text>
+<text x="510" y="110" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="start">evict halaman paling lama dipakai</text>
+<rect x="510" y="126" width="80" height="56" rx="6" fill="#dff0da" stroke="#4c7a3f" stroke-width="1.4"/>
+<text x="550" y="150" font-size="8" font-weight="400" fill="#5b6b7c" text-anchor="middle">frame 0</text>
+<text x="550" y="172" font-size="11" font-weight="700" fill="#1f2d3d" text-anchor="middle">page 1</text>
+<rect x="602" y="126" width="80" height="56" rx="6" fill="#dff0da" stroke="#4c7a3f" stroke-width="1.4"/>
+<text x="642" y="150" font-size="8" font-weight="400" fill="#5b6b7c" text-anchor="middle">frame 1</text>
+<text x="642" y="172" font-size="11" font-weight="700" fill="#1f2d3d" text-anchor="middle">page 2</text>
+<rect x="694" y="126" width="80" height="56" rx="6" fill="#dff0da" stroke="#4c7a3f" stroke-width="1.4"/>
+<text x="734" y="150" font-size="8" font-weight="400" fill="#5b6b7c" text-anchor="middle">frame 2</text>
+<text x="734" y="172" font-size="11" font-weight="700" fill="#1f2d3d" text-anchor="middle">page 3</text>
+<rect x="786" y="126" width="80" height="56" rx="6" fill="#ffffff" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="826" y="150" font-size="8" font-weight="400" fill="#5b6b7c" text-anchor="middle">frame 3</text>
+<text x="826" y="172" font-size="11" font-weight="700" fill="#1f2d3d" text-anchor="middle">page 5</text>
+<text x="510" y="208" font-size="8.5" font-weight="400" fill="#5b6b7c" text-anchor="start">setelah referensi ke-9 (halaman 1)</text>
+<text x="510" y="232" font-size="11" font-weight="700" fill="#2e6b24" text-anchor="start">8 fault · hit 60 %</text>
+<rect x="24" y="252" width="856" height="70" rx="6" fill="#f7fafd" stroke="#b8c4d0" stroke-width="1.4"/>
+<text x="40" y="272" font-size="10" font-weight="400" fill="#1f2d3d" text-anchor="start">Halaman 1–3 dipakai ulang setiap putaran, tetapi FIFO mengeluarkannya karena paling awal masuk.</text>
+<text x="40" y="290" font-size="10" font-weight="400" fill="#1f2d3d" text-anchor="start">Akibatnya FIFO 14 page fault vs LRU 8 (−43 %); EMAT turun dari 70 µs ke 40 µs per referensi.</text>
+<text x="40" y="308" font-size="9" font-weight="400" fill="#5b6b7c" text-anchor="start">Pada trace streaming murni keduanya sama (12/12 fault): keunggulan LRU bergantung pada lokalitas temporal.</text>
+</svg>

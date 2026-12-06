@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Salindia Kelompok 3 — Arsitektur PC Laboratorium Kampus</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root{
+    --ink:#16222e; --muted:#5a6b7c; --line:#c9d3dd; --blue:#1f4e79; --blue2:#2f6fa3;
+    --soft:#eef3f8; --green:#2e6b24; --red:#a02c20; --amber:#8a5a00;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body{ margin:0; font-family:"Source Sans 3","IBM Plex Sans",sans-serif; color:var(--ink); }
+  .slide{
+    position:relative; width:297mm; height:210mm; padding:13mm 15mm 11mm;
+    page-break-after:always; break-after:page; overflow:hidden; background:#fff;
+    display:flex; flex-direction:column;
+  }
+  .slide:last-child{ page-break-after:auto; break-after:auto; }
+  .kicker{ font-size:8.5pt; letter-spacing:.16em; text-transform:uppercase; color:var(--blue2); font-weight:600; }
+  h1{ font-size:27pt; line-height:1.12; margin:3mm 0 2mm; font-weight:700; letter-spacing:-.01em; }
+  h2{ font-size:19pt; line-height:1.15; margin:0 0 1.5mm; font-weight:700; }
+  h3{ font-size:11.5pt; margin:0 0 1.2mm; font-weight:600; color:var(--blue); }
+  p{ margin:0 0 2mm; font-size:10.5pt; line-height:1.42; }
+  .lead{ color:var(--muted); font-size:11pt; }
+  .rule{ height:3px; width:26mm; background:var(--blue); margin:0 0 4mm; }
+  .foot{ position:absolute; left:15mm; right:15mm; bottom:6mm; display:flex;
+         justify-content:space-between; font-size:7.5pt; color:#8b98a6;
+         border-top:.5pt solid var(--line); padding-top:1.8mm; }
+
+  .cover{ justify-content:center; background:
+     radial-gradient(120% 90% at 100% 0%, #eaf1f8 0%, #ffffff 60%); }
+  .cover h1{ font-size:31pt; max-width:210mm; }
+  .cover .meta{ margin-top:6mm; display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; max-width:235mm; }
+  .cover .meta div{ border-top:2px solid var(--blue); padding-top:2mm; font-size:9pt; color:var(--muted); }
+  .cover .meta b{ display:block; color:var(--ink); font-size:10pt; margin-bottom:.6mm; }
+
+  .body{ flex:1; display:flex; flex-direction:column; min-height:0; }
+  .grow{ flex:1; min-height:0; }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:7mm; align-items:start; }
+  .cols.wide-left{ grid-template-columns:1.3fr 1fr; }
+  .cols.wide-right{ grid-template-columns:1fr 1.3fr; }
+  .cols.even{ align-items:stretch; }
+  figure{ margin:0; }
+  figure img{ width:100%; display:block; border:.6pt solid var(--line); background:#fff; }
+  figure.plain img{ border:0; }
+  figcaption{ font-size:8pt; color:var(--muted); margin-top:1.6mm; line-height:1.35; }
+
+  table{ width:100%; border-collapse:collapse; font-size:9.5pt; }
+  th{ background:var(--soft); text-align:left; padding:1.6mm 2mm; border:.5pt solid var(--line); font-weight:600; }
+  td{ padding:1.4mm 2mm; border:.5pt solid var(--line); vertical-align:top; }
+  tr:nth-child(even) td{ background:#fafcfe; }
+  td.r, th.r{ text-align:right; }
+  .hl td{ background:#fff4e2; font-weight:600; }
+  .win{ color:var(--green); font-weight:700; }
+  .lose{ color:var(--red); font-weight:700; }
+
+  .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin:1mm 0 3.5mm; }
+  .stats.two{ grid-template-columns:1fr 1fr; }
+  .stat{ border:.6pt solid var(--line); border-top:3px solid var(--blue); padding:2.5mm 3mm; }
+  .stat .v{ font-size:23pt; font-weight:700; line-height:1; letter-spacing:-.02em; }
+  .stat .l{ font-size:8.5pt; color:var(--muted); margin-top:1.4mm; line-height:1.32; }
+  .stat.good{ border-top-color:var(--green); } .stat.good .v{ color:var(--green); }
+  .stat.bad{ border-top-color:var(--red); } .stat.bad .v{ color:var(--red); }
+  .stat.sm .v{ font-size:17pt; }
+
+  .note{ background:#f6f8fa; border-left:3px solid var(--blue); padding:2.4mm 3mm; font-size:9pt; line-height:1.4; }
+  .note b{ color:var(--blue); }
+  .bullets{ margin:0; padding-left:5mm; font-size:10pt; line-height:1.5; }
+  .bullets li{ margin-bottom:1.4mm; }
+  .bullets.tight li{ margin-bottom:.9mm; }
+  table.big{ font-size:10.5pt; }
+  table.big td, table.big th{ padding:2.3mm 2.2mm; }
+  code{ font-family:"DejaVu Sans Mono",monospace; font-size:8.2pt; background:#f1f4f7; padding:0 .5mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="slide cover">
+  <div class="kicker">UAS Organisasi dan Arsitektur Komputer · INF62310 · Kelompok 3</div>
+  <h1>Arsitektur PC Laboratorium Kampus:<br>pipeline, memori, BUS, dan daya</h1>
+  <p class="lead" style="max-width:200mm">Studi kasus Intel Core i5-12400 + B660, pembanding AMD Ryzen 5 5600G + B550.
+  Dibuktikan dengan simulasi Ripes 2.3.1 dan perhitungan kuantitatif, bukan klaim spesifikasi.</p>
+  <div class="meta">
+    <div><b>Kasus</b>PC Lab Kampus / PC kantor standar</div>
+    <div><b>Simulasi</b>Ripes 5-stage &amp; 6-stage dual-issue</div>
+    <div><b>Metrik</b>CPI · AMAT · page fault · GB/s · poin/W</div>
+    <div><b>Bukti</b>24 run CLI + skrip analisis terbuka</div>
+  </div>
+  <div class="foot"><span>Kelompok 3 · Program Studi Informatika</span><span>2025/2026</span></div>
+</section>
+
+<!-- 2 · SPESIFIKASI -->
+<section class="slide">
+  <div class="body">
+    <div class="kicker">Bab 1 · Profil sistem</div>
+    <h2>Dua platform, satu kelas daya 65 W</h2>
+    <div class="rule"></div>
+    <table class="big">
+      <tr><th style="width:22%">Parameter</th><th style="width:39%">i5-12400 + B660 (acuan)</th><th style="width:39%">Ryzen 5 5600G + B550</th></tr>
+      <tr><td>Mikroarsitektur</td><td>Golden Cove (Alder Lake, Intel 7)</td><td>Zen 3 (Cezanne, TSMC 7 nm)</td></tr>
+      <tr><td>Core / thread / clock</td><td>6P / 12T · 2,5–4,4 GHz</td><td>6 / 12 · 3,9–4,4 GHz</td></tr>
+      <tr><td>L1D + L2 per core</td><td class="win">48 KB + 1,25 MB</td><td>32 KB + 512 KB</td></tr>
+      <tr><td>L3 shared</td><td class="win">18 MB</td><td>16 MB</td></tr>
+      <tr><td>Memori</td><td>2× DDR4-3200 / DDR5-4800 · 51,2 GB/s</td><td>2× DDR4-3200 · 51,2 GB/s</td></tr>
+      <tr><td>PCIe dari CPU</td><td class="win">5.0 x16 + 4.0 x4</td><td>3.0 x16 + 3.0 x4</td></tr>
+      <tr><td>iGPU</td><td>UHD 730 · 24 EU · ≈557 GFLOPS FP32</td><td class="win">Vega 7 · 448 SP · ≈1.702 GFLOPS</td></tr>
+      <tr><td>Daya</td><td>PBP 65 W · MTP 117 W</td><td>TDP 65 W · PPT 88 W</td></tr>
+    </table>
+    <div class="stats" style="margin:4mm 0 2mm">
+      <div class="stat sm"><div class="v">2,5×</div><div class="l">L2 lebih besar — menutupi L3 yang 37 % lebih lambat (74 vs 54 siklus)</div></div>
+      <div class="stat sm"><div class="v">2×</div><div class="l">bandwidth NVMe: 7,88 GB/s (Gen4 x4) vs 3,94 GB/s (Gen3 x4)</div></div>
+      <div class="stat sm"><div class="v">3,1×</div><div class="l">FP32 iGPU Vega 7 dibanding UHD 730, tetapi keduanya berbagi DRAM</div></div>
+    </div>
+    <p class="lead" style="margin:0">Keduanya 65 W, tetapi anggaran cache dan lane berbeda — inilah yang harus dibuktikan
+    dampaknya, bukan sekadar dibaca dari lembar spesifikasi.</p>
+    <div class="note" style="margin-top:3mm"><b>Verifikasi lapangan.</b> Data vendor wajib dicek ulang di unit lab:
+    <code>lscpu</code> (core, cache, clock) · <code>dmidecode -t memory</code> (tipe &amp; kecepatan RAM) ·
+    <code>lspci -tv</code> (NVMe menempel ke CPU atau PCH?) · <code>nvme list</code> (link speed) ·
+    <code>mokutil --sb-state</code> + TPM 2.0.</div>
+  </div>
+  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>Sumber: Intel ARK, AMD, WikiChip, TechPowerUp</span></div>
+</section>
+
+<!-- 3 · BLOK SISTEM -->
+<section class="slide">
+  <div class="body">
+    <div class="kicker">Bab 1 · Diagram buatan sendiri</div>
+    <h2>Ke mana data mengalir</h2>
+    <div class="rule"></div>
+    <figure class="grow">
+      <img src="diagram/blok-sistem.svg" alt="Diagram blok PC lab" style="max-height:128mm;width:auto;margin:0 auto">
+      <figcaption><b>Gambar 1.</b> Hanya satu jalur CPU↔PCH (DMI 4.0 x4, 7,88 GB/s); NVMe M.2 dan slot x16
+      terhubung langsung ke CPU. Semua SATA, USB, LAN, dan Wi-Fi berbagi DMI.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>Diagram SVG dibuat sendiri (docs/diagram)</span></div>
+</section>
+
+<!-- 4 · PIPELINE HAZARD -->
+<section class="slide">
+  <div class="body">
+    <div class="kicker">Bab 2 · Simulasi wajib</div>
+    <h2>Load-use hazard: 28 → 17 siklus, atau salah senyap</h2>
+    <div class="stats">
+      <div class="stat"><div class="v">17</div><div class="l">siklus · CPI 1,70<br>RV32_5S (forwarding + hazard unit)</div></div>
+      <div class="stat bad"><div class="v">28</div><div class="l">siklus · CPI 2,80<br>tanpa forwarding, hasil tetap benar</div></div>
+      <div class="stat bad"><div class="v">10</div><div class="l">siklus · hasil salah<br>tanpa hazard unit: x28 = 0x1000000f</div></div>
+    </div>
+    <figure>
+      <img src="diagram/pipeline-hazard.svg" alt="Timeline pipeline 5 stage">
+      <figcaption><b>Gambar 2.</b> Grid pipeline dari keluaran Ripes CLI. Slot <code>-</code> pada siklus 6
+      adalah stall load-use; <code>sub</code> menumpang stall yang sama. Dekomposisi: 14 siklus ideal + 1 + 2 = 17.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>ripes --proc RV32_5S --pipeline --cycles --regs</span></div>
+</section>
+
+<!-- 5 · ILP -->
+<section class="slide">
+  <div class="body">
+    <div class="kicker">Bab 2 · Superscalar</div>
+    <h2>Dual-issue hanya berguna bila ada instruksi independen</h2>
+    <div class="rule"></div>
+    <div class="cols wide-right" style="align-items:start">
+      <div>
+        <table>
+          <tr><th>Program</th><th>Model</th><th class="r">Siklus</th><th class="r">IPC</th></tr>
+          <tr><td rowspan="2">6 ALU berantai (dependent)</td><td>RV32_5S</td><td class="r">15</td><td class="r">0,60</td></tr>
+          <tr><td>RV32_6S_DUAL</td><td class="r">15</td><td class="r">0,60</td></tr>
+          <tr class="hl"><td rowspan="2">6 ALU independen</td><td>RV32_5S</td><td class="r">18</td><td class="r">0,67</td></tr>
+          <tr class="hl"><td>RV32_6S_DUAL</td><td class="r">15</td><td class="r">0,80</td></tr>
+        </table>
+      </div>
+      <ul class="bullets tight" style="font-size:9.5pt">
+        <li><b>+19 % IPC</b> pada kode independen (18 → 15 siklus).</li>
+        <li><b>0 %</b> pada rantai dependen: dual-issue tidak menembus RAW.</li>
+        <li>Karena itu CPU nyata menambah <i>out-of-order window</i> dan prediksi cabang — lebar decode
+            6-way Golden Cove / Zen 3 tidak berguna tanpa instruksi siap.</li>
+        <li>Beban lab (kompilasi, browser) didominasi rantai dependen dan akses memori, sehingga L2/L3
+            besar dan prefetcher lebih menentukan daripada clock.</li>
+      </ul>
+    </div>
+    <figure class="plain" style="margin-top:5mm">
+      <img src="diagram/ipc-compact.svg" alt="Perbandingan siklus 5-stage vs dual-issue">
+      <figcaption><b>Gambar 3.</b> Sumber: <code>sim/reports/summary.csv</code> — ilp_dependent.S dan ilp_independent.S.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>sim/reports/summary.csv</span></div>
+</section>
+
+<!-- 6 · MEMORI -->
+<section class="slide">
+  <div class="body">
+    <div class="kicker">Bab 3 · Hierarki memori</div>
+    <h2>L3 Intel lebih lambat, ditutup L2 yang 2,5× lebih besar</h2>
+    <div class="rule"></div>
+    <figure class="grow">
+      <img src="diagram/hierarki-memori.svg" alt="Hierarki memori dan AMAT" style="max-height:126mm;width:auto;margin:0 auto">
+      <figcaption><b>Gambar 4.</b> Latensi ns dari pengukuran pointer-chasing (Chips and Cheese), kapasitas dari
+      dokumentasi vendor. Panel kanan: AMAT empat skenario beban pada §3.3 laporan.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>AMAT = L1 + m1(L2 + m2(L3 + m3·DRAM))</span></div>
+</section>
+
+<!-- 7 · CACHE CONFLICT -->
+<section class="slide">
+  <div class="body">
+    <div class="kicker">Bab 3 · Eksperimen cache</div>
+    <h2>Kapasitas bukan segalanya: 0 % vs 72,7 % hit</h2>
+    <div class="stats">
+      <div class="stat bad"><div class="v">0 %</div><div class="l">1-way · 33 akses, 33 miss<br>AMAT 6,17 ns</div></div>
+      <div class="stat good"><div class="v">72,7 %</div><div class="l">2-way &amp; full-assoc · 9 miss<br>AMAT 2,38 ns (−61 %)</div></div>
+      <div class="stat"><div class="v">73,9 %</div><div class="l">kontrol streaming, identik<br>di ketiga asosiativitas</div></div>
+    </div>
+    <div class="cols wide-left" style="align-items:start">
+      <div>
+        <table style="font-size:9pt">
+          <tr><th>Program · asosiativitas</th><th class="r">Hit rate</th><th class="r">Miss</th></tr>
+          <tr><td>cache_stream · 1-way / 2-way / full</td><td class="r">73,85 %</td><td class="r">17</td></tr>
+          <tr class="hl"><td>cache_conflict · 1-way</td><td class="r lose">0 %</td><td class="r">33</td></tr>
+          <tr class="hl"><td>cache_conflict · 2-way / full</td><td class="r win">72,73 %</td><td class="r">9</td></tr>
+        </table>
+        <ul class="bullets tight" style="margin-top:3mm;font-size:9.5pt">
+          <li>Dua array 16 word berjarak tepat 512 B → set index sama; total data 128 B &lt; 512 B.</li>
+          <li>Tetap <b>conflict miss</b>: mitigasi lewat <i>padding</i> dan <i>loop tiling</i>, bukan cache lebih besar.</li>
+        </ul>
+        <div class="note" style="margin-top:2.5mm;font-size:8.5pt"><b>Caveat metodologi:</b> Ripes tidak memasukkan
+        waktu cache ke siklus pipeline (526/192 siklus identik antar-konfigurasi), sehingga hit rate menjadi
+        masukan AMAT, bukan pengganti pengukuran waktu.</div>
+      </div>
+      <figure class="plain">
+        <img src="diagram/cache-mapping.svg" alt="Direct-mapped vs 2-way">
+        <figcaption><b>Gambar 5.</b> 512 B cukup untuk 8 blok; pemetaan 1-way memaksa dua blok bersaing di satu set.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>cache_conflict.S · preset 32-entry 4-word</span></div>
+</section>
+
+<!-- 8 · FIFO LRU -->
+<section class="slide">
+  <div class="body">
+    <div class="kicker">Bab 3 · Virtual memory</div>
+    <h2>FIFO membuang halaman yang masih panas</h2>
+    <div class="cols wide-right" style="align-items:start;margin-top:2mm">
+      <div>
+        <div class="stats two">
+          <div class="stat bad"><div class="v">14</div><div class="l">page fault · FIFO<br>EMAT 70 µs</div></div>
+          <div class="stat good"><div class="v">8</div><div class="l">page fault · LRU<br>EMAT 40 µs</div></div>
+        </div>
+        <table>
+          <tr><th>Trace (4 frame)</th><th class="r">FIFO</th><th class="r">LRU</th></tr>
+          <tr class="hl"><td>Hot set + stream</td><td class="r lose">14</td><td class="r win">8</td></tr>
+          <tr><td>Belady, 3 frame</td><td class="r">9</td><td class="r">10</td></tr>
+          <tr><td>Belady, 4 frame</td><td class="r lose">10</td><td class="r win">8</td></tr>
+          <tr><td>Streaming murni</td><td class="r">12</td><td class="r">12</td></tr>
+        </table>
+        <ul class="bullets tight" style="margin-top:3mm">
+          <li>FIFO 3→4 frame justru memburuk (9 → 10): anomali Belady.</li>
+          <li>Pada streaming murni keduanya 12/12 — keunggulan LRU butuh lokalitas temporal.</li>
+        </ul>
+        <table style="margin-top:3mm">
+          <tr><th>Trace hot-cold · 4 frame</th><th class="r">fault rate</th><th class="r">EMAT</th></tr>
+          <tr><td>FIFO</td><td class="r">0,70</td><td class="r">70,0 µs</td></tr>
+          <tr class="hl"><td>LRU</td><td class="r">0,40</td><td class="r">40,0 µs</td></tr>
+        </table>
+        <p style="font-size:8.5pt;color:var(--muted);margin:1.5mm 0 0">EMAT = (1−p)·AMAT + p·100 µs;
+        biaya page-in NVMe diasumsikan 100 µs.</p>
+      </div>
+      <figure class="plain">
+        <img src="diagram/lru-fifo.svg" alt="FIFO vs LRU">
+        <figcaption><b>Gambar 6.</b> Setelah referensi ke-9, FIFO telah mengeluarkan halaman hot 1–3.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>sim/reports/page_fifo_lru.csv</span></div>
+</section>
+
+<!-- 9 · BUS -->
+<section class="slide">
+  <div class="body">
+    <div class="kicker">Bab 4 · BUS &amp; I/O</div>
+    <h2>Satu titik jenuh: DMI 4.0 x4</h2>
+    <figure class="plain" style="margin-top:1mm">
+      <img src="diagram/bus-compact.svg" alt="Anggaran bandwidth link" style="max-height:78mm;width:auto;margin:0 auto">
+      <figcaption><b>Gambar 7.</b> NVMe, SATA, USB, LAN, dan slot PCH berbagi 7,88 GB/s yang sama.</figcaption>
+    </figure>
+    <div class="cols" style="margin-top:2.5mm">
+      <div>
+        <table style="font-size:9pt">
+          <tr><th>Skenario salin 50 GB</th><th class="r">Waktu</th></tr>
+          <tr class="hl"><td>NVMe di M.2 CPU (Gen4 x4)</td><td class="r">6,3 s</td></tr>
+          <tr><td>NVMe di PCH + mirror SATA</td><td class="r">6,8 s</td></tr>
+          <tr><td>Platform 5600G (Gen3 x4)</td><td class="r">12,7 s</td></tr>
+        </table>
+      </div>
+      <div>
+        <ul class="bullets tight" style="font-size:9.5pt">
+          <li>PCIe 5.0 x16 (63 GB/s) <b>idle</b> tanpa GPU diskrit — lebih baik bifurkasi ke dua NVMe Gen4.</li>
+          <li>Permintaan NVMe (7,88) + SATA (0,60) + webcam (0,06) = 8,54 GB/s = <b>108 %</b> DMI.</li>
+          <li>LAN 2,5 GbE (0,31 GB/s) tidak pernah menjadi penyebab; antrean terjadi di DMI.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>sim/reports/bus_bandwidth.csv</span></div>
+</section>
+
+<!-- 10 · AI + KEAMANAN + DAYA -->
+<section class="slide">
+  <div class="body">
+    <div class="kicker">Bab 4–5 · AI, keamanan, daya</div>
+    <h2>Batas nyata: bandwidth dan watt, bukan TFLOPS</h2>
+    <div class="rule"></div>
+    <div class="cols" style="align-items:start">
+      <div>
+        <h3>Akselerator AI lokal (tanpa NPU)</h3>
+        <table>
+          <tr><th>Model</th><th class="r">Presisi</th><th class="r">Bobot</th><th class="r">Token/detik</th></tr>
+          <tr><td>3 miliar parameter</td><td class="r">INT8</td><td class="r">3 GB</td><td class="r">≈17</td></tr>
+          <tr><td>7 miliar parameter</td><td class="r">INT8</td><td class="r">7 GB</td><td class="r">≈7,3</td></tr>
+          <tr><td>7 miliar parameter</td><td class="r">FP16</td><td class="r">14 GB</td><td class="r">≈3,7</td></tr>
+        </table>
+        <p style="font-size:9pt;color:var(--muted);margin:2mm 0 0">Dekode LLM <i>memory-bound</i>: 51,2 GB/s
+        dibagi ukuran bobot. Tanpa NPU/VRAM, model &gt;7 B tidak realistis untuk lab.</p>
+      </div>
+      <div>
+        <figure class="plain">
+          <img src="diagram/daya-compact.svg" alt="Performance per watt">
+          <figcaption><b>Gambar 8.</b> Poin Cinebench R23 per watt paket; sumber thefpsreview, TechSpot, Notebookcheck.</figcaption>
+        </figure>
+        <h3 style="margin-top:4mm">Keamanan platform</h3>
+        <ul class="bullets tight" style="font-size:9.5pt">
+          <li>TPM 2.0 (Intel PTT / AMD fTPM) + Secure Boot + VT-d/IOMMU wajib aktif.</li>
+          <li>Side-channel cache dibuktikan §3.2: waktu akses satu set membocorkan alamat.</li>
+          <li>Mitigasi IBRS/retpoline berbiaya 5–15 % pada beban syscall-heavy.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:auto">
+      <div class="note"><b>Lima temuan.</b> Forwarding menghapus 11 siklus (NOP tidak) · tanpa hazard unit data
+      salah senyap · 2-way memotong AMAT 61 % tanpa tambah kapasitas · LRU −43 % page fault hanya bila ada
+      lokalitas · DMI dan efisiensi daya adalah dua batas anggaran lab.</div>
+      <div class="note"><b>Rekomendasi.</b> NVMe di M.2 CPU-attached · RAM 32 GB sebelum menambah lane ·
+      Secure Boot + TPM 2.0 terkelola lewat image lab · audit wattmeter per unit (target &lt;40 W idle,
+      &lt;80 W saat kompilasi).</div>
+    </div>
+  </div>
+  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>Terima kasih · sesi tanya jawab per anggota</span></div>
+</section>
+
+</body>
+</html>

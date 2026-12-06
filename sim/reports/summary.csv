@@ -1,0 +1,20 @@
+program,proc,cache,cycles,iret,cpi,ipc,l1d_acc,l1d_hits,l1d_misses,l1d_hitrate,l1i_hitrate
+hazard_loaduse,RV32_5S,-,17,10,1.7,0.5882,,,,,
+hazard_loaduse,RV32_5S_NO_FW,-,28,10,2.8,0.3571,,,,,
+hazard_loaduse,RV32_5S_NO_HZ,-,10,6,1.6667,0.6,,,,,
+hazard_loaduse,RV32_5S_NO_FW_HZ,-,10,6,1.6667,0.6,,,,,
+hazard_loaduse,RV32_6S_DUAL,-,18,10,1.8,0.5556,,,,,
+hazard_nopfix,RV32_5S,-,17,11,1.5455,0.6471,,,,,
+hazard_nopfix,RV32_5S_NO_FW,-,28,11,2.5455,0.3929,,,,,
+hazard_nopfix,RV32_5S_NO_HZ,-,11,7,1.5714,0.6364,,,,,
+hazard_nopfix,RV32_5S_NO_FW_HZ,-,11,7,1.5714,0.6364,,,,,
+ilp_dependent,RV32_5S,-,15,9,1.6667,0.6,,,,,
+ilp_independent,RV32_5S,-,18,12,1.5,0.6667,,,,,
+ilp_dependent,RV32_6S_DUAL,-,15,9,1.6667,0.6,,,,,
+ilp_independent,RV32_6S_DUAL,-,15,12,1.25,0.8,,,,,
+cache_stream,RV32_5S,32-entry 4-word direct-mapped,526,330,1.5939,0.6274,65,48,17,0.7385,0.9905
+cache_stream,RV32_5S,32-entry 4-word 2-way set associative,526,330,1.5939,0.6274,65,48,17,0.7385,0.9905
+cache_stream,RV32_5S,32-entry 4-word fully associative,526,330,1.5939,0.6274,65,48,17,0.7385,0.9905
+cache_conflict,RV32_5S,32-entry 4-word direct-mapped,192,140,1.3714,0.7292,33,0,33,0,0.9637
+cache_conflict,RV32_5S,32-entry 4-word 2-way set associative,192,140,1.3714,0.7292,33,24,9,0.7273,0.9637
+cache_conflict,RV32_5S,32-entry 4-word fully associative,192,140,1.3714,0.7292,33,24,9,0.7273,0.9637

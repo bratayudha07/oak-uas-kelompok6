@@ -1,0 +1,48 @@
+{
+    "# instructions retired": 10,
+    "CPI": 1.7,
+    "IPC": 0.5882352941176471,
+    "cycles": 17,
+    "execution time (ms)": 0,
+    "pipeline": "\t0\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t12\t13\t14\t15\t16\t17\t\nauipc x5 0x10000\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\t\t\t\t\naddi x5 x5 0\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\t\t\t\nlw x6 0 x5\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\t\t\nlw x7 4 x5\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\t\t\nadd x28 x6 x7\t\t\t\t\tIF\tID\t-\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\t\nsub x29 x28 x6\t\t\t\t\t\tIF\t-\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\t\naddi x30 x29 5\t\t\t\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\t\nsw x30 8 x5\t\t\t\t\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\t\naddi x17 x0 10\t\t\t\t\t\t\t\t\t\tIF\tID\tEX\tMEM\tWB\t\t\t\t\t\necall\t\t\t\t\t\t\t\t\t\t\tIF\tID\tEX\t-\t-\tMEM\tWB\t\t\n",
+    "registers": {
+        "x0": 0,
+        "x1": 0,
+        "x10": 0,
+        "x11": 0,
+        "x12": 0,
+        "x13": 0,
+        "x14": 0,
+        "x15": 0,
+        "x16": 0,
+        "x17": 10,
+        "x18": 0,
+        "x19": 0,
+        "x2": 0,
+        "x20": 0,
+        "x21": 0,
+        "x22": 0,
+        "x23": 0,
+        "x24": 0,
+        "x25": 0,
+        "x26": 0,
+        "x27": 0,
+        "x28": 33,
+        "x29": 22,
+        "x3": 0,
+        "x30": 27,
+        "x31": 0,
+        "x4": 0,
+        "x5": 268435456,
+        "x6": 11,
+        "x7": 22,
+        "x8": 0,
+        "x9": 0
+    },
+    "runinfo": {
+        "ISA extensions": [
+        ],
+        "processor": "RV32_5S",
+        "source file": "/home/bratayudha/Projects/UTSOAKA/sim/asm/hazard_loaduse.S"
+    }
+}

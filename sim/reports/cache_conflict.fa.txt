@@ -1,0 +1,86 @@
+
+Program exited with code: 0
+===== cycles
+192
+===== instructions retired
+140
+===== cycles per instruction (CPI)
+1.3714285714285714
+===== instructions per cycle (IPC)
+0.7291666666666666
+===== pipeline state
+	0	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	16	17	18	19	20	21	22	23	24	25	26	27	28	29	30	31	32	33	34	35	36	37	38	39	40	41	42	43	44	45	46	47	48	49	50	51	52	53	54	55	56	57	58	59	60	61	62	63	64	65	66	67	68	69	70	71	72	73	74	75	76	77	78	79	80	81	82	83	84	85	86	87	88	89	90	91	92	93	94	95	96	97	98	99	100	
+auipc x5 0x10000	IF	ID	EX	MEM	WB																																																																																																	
+addi x5 x5 0		IF	ID	EX	MEM	WB																																																																																																
+auipc x6 0x10000			IF	ID	EX	MEM	WB																																																																																															
+addi x6 x6 504				IF	ID	EX	MEM	WB																																																																																														
+addi x7 x0 0					IF	ID	EX	MEM	WB																																																																																													
+addi x28 x0 16						IF	ID	EX	MEM	WB																																																																																												
+addi x29 x0 0							IF	ID	EX	MEM	WB																																																																																											
+lw x30 0 x5								IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB		
+lw x31 0 x6									IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB	
+add x30 x30 x31										IF	ID	-	EX	MEM	WB						IF	ID	-	EX	MEM	WB						IF	ID	-	EX	MEM	WB						IF	ID	-	EX	MEM	WB						IF	ID	-	EX	MEM	WB						IF	ID	-	EX	MEM	WB						IF	ID	-	EX	MEM	WB						IF	ID	-	EX	MEM	WB						IF	ID	-	EX	
+add x29 x29 x30											IF	-	ID	EX	MEM	WB						IF	-	ID	EX	MEM	WB						IF	-	ID	EX	MEM	WB						IF	-	ID	EX	MEM	WB						IF	-	ID	EX	MEM	WB						IF	-	ID	EX	MEM	WB						IF	-	ID	EX	MEM	WB						IF	-	ID	EX	MEM	WB						IF	-	ID	
+addi x5 x5 4													IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	
+addi x6 x6 4														IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							
+addi x7 x7 1															IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB						
+blt x7 x28 -28 <loop>																IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB							IF	ID	EX	MEM	WB					
+auipc x30 0x10000																	IF	ID										IF	ID										IF	ID										IF	ID										IF	ID										IF	ID										IF	ID										IF	ID							
+addi x30 x30 516																		IF											IF											IF											IF											IF											IF											IF											IF							
+sw x29 0 x30																																																																																																						
+addi x17 x0 10																																																																																																						
+ecall																																																																																																						
+
+===== register values
+x0:	0	(0x00000000)
+x1:	0	(0x00000000)
+x2:	0	(0x00000000)
+x3:	0	(0x00000000)
+x4:	0	(0x00000000)
+x5:	268435520	(0x10000040)
+x6:	268436032	(0x10000240)
+x7:	16	(0x00000010)
+x8:	0	(0x00000000)
+x9:	0	(0x00000000)
+x10:	0	(0x00000000)
+x11:	0	(0x00000000)
+x12:	0	(0x00000000)
+x13:	0	(0x00000000)
+x14:	0	(0x00000000)
+x15:	0	(0x00000000)
+x16:	0	(0x00000000)
+x17:	10	(0x0000000a)
+x18:	0	(0x00000000)
+x19:	0	(0x00000000)
+x20:	0	(0x00000000)
+x21:	0	(0x00000000)
+x22:	0	(0x00000000)
+x23:	0	(0x00000000)
+x24:	0	(0x00000000)
+x25:	0	(0x00000000)
+x26:	0	(0x00000000)
+x27:	0	(0x00000000)
+x28:	16	(0x00000010)
+x29:	121	(0x00000079)
+x30:	268436032	(0x10000240)
+x31:	2	(0x00000002)
+
+===== wall-clock model execution time (ms)
+4
+===== simulation information (processor configuration, input file, ...)
+ISA extensions: 
+processor: RV32_5S
+source file: /home/bratayudha/Projects/UTSOAKA/sim/asm/cache_conflict.S
+
+===== L1 instruction/data cache statistics
+L1d accesses: 33
+L1d hit rate: 0.7272727272727273
+L1d hits: 24
+L1d misses: 9
+L1d writebacks: 0
+L1i accesses: 193
+L1i hit rate: 0.9637305699481865
+L1i hits: 186
+L1i misses: 7
+L1i writebacks: 0
+

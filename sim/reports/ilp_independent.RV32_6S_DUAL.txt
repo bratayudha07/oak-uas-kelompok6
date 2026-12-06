@@ -1,0 +1,66 @@
+
+Program exited with code: 0
+===== cycles
+15
+===== instructions retired
+12
+===== cycles per instruction (CPI)
+1.25
+===== instructions per cycle (IPC)
+0.8
+===== pipeline state
+	0	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	
+addi x5 x0 3	IF	ID	II	EX	MEM	WB											
+addi x6 x5 1	IF	ID	-	II	EX	MEM	WB										
+addi x7 x5 2		IF	-	ID	II	EX	MEM	WB									
+addi x28 x5 3		IF	-	ID	II	EX	MEM	WB									
+addi x29 x5 4				IF	ID	II	EX	MEM	WB								
+addi x30 x5 5				IF	ID	II	EX	MEM	WB								
+addi x31 x5 6					IF	ID	II	EX	MEM	WB							
+add x10 x6 x7					IF	ID	II	EX	MEM	WB							
+add x11 x28 x29						IF	ID	II	EX	MEM	WB						
+add x12 x30 x31						IF	ID	II	EX	MEM	WB						
+addi x17 x0 10							IF	ID	II	EX	MEM	WB					
+ecall							IF	ID	-	II	EX	-	-	MEM	WB		
+
+===== register values
+x0:	0	(0x00000000)
+x1:	0	(0x00000000)
+x2:	0	(0x00000000)
+x3:	0	(0x00000000)
+x4:	0	(0x00000000)
+x5:	3	(0x00000003)
+x6:	4	(0x00000004)
+x7:	5	(0x00000005)
+x8:	0	(0x00000000)
+x9:	0	(0x00000000)
+x10:	9	(0x00000009)
+x11:	13	(0x0000000d)
+x12:	17	(0x00000011)
+x13:	0	(0x00000000)
+x14:	0	(0x00000000)
+x15:	0	(0x00000000)
+x16:	0	(0x00000000)
+x17:	10	(0x0000000a)
+x18:	0	(0x00000000)
+x19:	0	(0x00000000)
+x20:	0	(0x00000000)
+x21:	0	(0x00000000)
+x22:	0	(0x00000000)
+x23:	0	(0x00000000)
+x24:	0	(0x00000000)
+x25:	0	(0x00000000)
+x26:	0	(0x00000000)
+x27:	0	(0x00000000)
+x28:	6	(0x00000006)
+x29:	7	(0x00000007)
+x30:	8	(0x00000008)
+x31:	9	(0x00000009)
+
+===== wall-clock model execution time (ms)
+1
+===== simulation information (processor configuration, input file, ...)
+ISA extensions: 
+processor: RV32_6S_DUAL
+source file: /home/bratayudha/Projects/UTSOAKA/sim/asm/ilp_independent.S
+

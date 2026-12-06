@@ -1,0 +1,9 @@
+trace,frames,algo,faults,hit_rate
+hotcold (hot set 1-3 + stream),4,FIFO,14,0.3000
+hotcold (hot set 1-3 + stream),4,LRU,8,0.6000
+belady anomaly,3,FIFO,9,0.2500
+belady anomaly,3,LRU,10,0.1667
+belady anomaly,4,FIFO,10,0.1667
+belady anomaly,4,LRU,8,0.3333
+sequential scan,4,FIFO,12,0.0000
+sequential scan,4,LRU,12,0.0000
