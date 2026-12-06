@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the calculation workbook for the OAK report (Kelompok 3).
+"""Build the calculation workbook for the OAK report (Kelompok 6).
 
 The UAS brief asks for the cache / virtual-memory arithmetic in Google Sheets
 with the steps written out. This script writes the same workbook locally as
-`docs/sheets/Kelompok3_OAK_Perhitungan.xlsx`; it can be uploaded to Google
+`docs/sheets/Kelompok6_OAK_Perhitungan.xlsx`; it can be uploaded to Google
 Drive and opened with Sheets (File > Import) and every number there is a live
 formula, not a pasted constant.
 
@@ -27,7 +27,7 @@ from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "sim" / "reports"
-OUT = ROOT / "docs" / "sheets" / "Kelompok3_OAK_Perhitungan.xlsx"
+OUT = ROOT / "docs" / "sheets" / "Kelompok6_OAK_Perhitungan.xlsx"
 
 HDR_FILL = PatternFill("solid", fgColor="1F2D3D")
 HDR_FONT = Font(bold=True, color="FFFFFF", size=10)
@@ -83,7 +83,7 @@ def sheet_guide(wb: Workbook) -> None:
     ws = wb.active
     ws.title = "0-Petunjuk"
     ws.sheet_view.showGridLines = False
-    r = title(ws, 1, "Perhitungan Kuantitatif — Kelompok 3, PC Laboratorium Kampus",
+    r = title(ws, 1, "Perhitungan Kuantitatif — Kelompok 6, PC Laboratorium Kampus",
               "Organization and Computer Architecture (INF62310) · UAS 2025/2026")
     rows = [
         ("Cara pakai", "Unggah berkas ini ke Google Drive lalu buka dengan Google Sheets "

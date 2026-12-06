@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Salindia Kelompok 3 — Arsitektur PC Laboratorium Kampus</title>
+<title>Salindia Kelompok 6 — Arsitektur PC Laboratorium Kampus</title>
 <style>
   @page { size: A4 landscape; margin: 0; }
   :root{
@@ -79,7 +79,7 @@
 
 <!-- 1 · COVER -->
 <section class="slide cover">
-  <div class="kicker">UAS Organisasi dan Arsitektur Komputer · INF62310 · Kelompok 3</div>
+  <div class="kicker">UAS Organisasi dan Arsitektur Komputer · INF62310 · Kelompok 6</div>
   <h1>Arsitektur PC Laboratorium Kampus:<br>pipeline, memori, BUS, dan daya</h1>
   <p class="lead" style="max-width:200mm">Studi kasus Intel Core i5-12400 + B660, pembanding AMD Ryzen 5 5600G + B550.
   Dibuktikan dengan simulasi Ripes 2.3.1 dan perhitungan kuantitatif, bukan klaim spesifikasi.</p>
@@ -89,7 +89,7 @@
     <div><b>Metrik</b>CPI · AMAT · page fault · GB/s · poin/W</div>
     <div><b>Bukti</b>24 run CLI + skrip analisis terbuka</div>
   </div>
-  <div class="foot"><span>Kelompok 3 · Program Studi Informatika</span><span>2025/2026</span></div>
+  <div class="foot"><span>Kelompok 6 · Program Studi Informatika</span><span>2025/2026</span></div>
 </section>
 
 <!-- 2 · SPESIFIKASI -->
@@ -121,7 +121,7 @@
     <code>lspci -tv</code> (NVMe menempel ke CPU atau PCH?) · <code>nvme list</code> (link speed) ·
     <code>mokutil --sb-state</code> + TPM 2.0.</div>
   </div>
-  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>Sumber: Intel ARK, AMD, WikiChip, TechPowerUp</span></div>
+  <div class="foot"><span>Kelompok 6 · PC Lab Kampus</span><span>Sumber: Intel ARK, AMD, WikiChip, TechPowerUp</span></div>
 </section>
 
 <!-- 3 · BLOK SISTEM -->
@@ -136,7 +136,7 @@
       terhubung langsung ke CPU. Semua SATA, USB, LAN, dan Wi-Fi berbagi DMI.</figcaption>
     </figure>
   </div>
-  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>Diagram SVG dibuat sendiri (docs/diagram)</span></div>
+  <div class="foot"><span>Kelompok 6 · PC Lab Kampus</span><span>Diagram SVG dibuat sendiri (docs/diagram)</span></div>
 </section>
 
 <!-- 4 · PIPELINE HAZARD -->
@@ -155,7 +155,7 @@
       adalah stall load-use; <code>sub</code> menumpang stall yang sama. Dekomposisi: 14 siklus ideal + 1 + 2 = 17.</figcaption>
     </figure>
   </div>
-  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>ripes --proc RV32_5S --pipeline --cycles --regs</span></div>
+  <div class="foot"><span>Kelompok 6 · PC Lab Kampus</span><span>ripes --proc RV32_5S --pipeline --cycles --regs</span></div>
 </section>
 
 <!-- 5 · ILP -->
@@ -188,7 +188,7 @@
       <figcaption><b>Gambar 3.</b> Sumber: <code>sim/reports/summary.csv</code> — ilp_dependent.S dan ilp_independent.S.</figcaption>
     </figure>
   </div>
-  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>sim/reports/summary.csv</span></div>
+  <div class="foot"><span>Kelompok 6 · PC Lab Kampus</span><span>sim/reports/summary.csv</span></div>
 </section>
 
 <!-- 6 · MEMORI -->
@@ -203,7 +203,7 @@
       dokumentasi vendor. Panel kanan: AMAT empat skenario beban pada §3.3 laporan.</figcaption>
     </figure>
   </div>
-  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>AMAT = L1 + m1(L2 + m2(L3 + m3·DRAM))</span></div>
+  <div class="foot"><span>Kelompok 6 · PC Lab Kampus</span><span>AMAT = L1 + m1(L2 + m2(L3 + m3·DRAM))</span></div>
 </section>
 
 <!-- 7 · CACHE CONFLICT -->
@@ -238,7 +238,7 @@
       </figure>
     </div>
   </div>
-  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>cache_conflict.S · preset 32-entry 4-word</span></div>
+  <div class="foot"><span>Kelompok 6 · PC Lab Kampus</span><span>cache_conflict.S · preset 32-entry 4-word</span></div>
 </section>
 
 <!-- 8 · FIFO LRU -->
@@ -277,7 +277,7 @@
       </figure>
     </div>
   </div>
-  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>sim/reports/page_fifo_lru.csv</span></div>
+  <div class="foot"><span>Kelompok 6 · PC Lab Kampus</span><span>sim/reports/page_fifo_lru.csv</span></div>
 </section>
 
 <!-- 9 · BUS -->
@@ -307,7 +307,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>sim/reports/bus_bandwidth.csv</span></div>
+  <div class="foot"><span>Kelompok 6 · PC Lab Kampus</span><span>sim/reports/bus_bandwidth.csv</span></div>
 </section>
 
 <!-- 10 · AI + KEAMANAN + DAYA -->
@@ -350,7 +350,7 @@
       &lt;80 W saat kompilasi).</div>
     </div>
   </div>
-  <div class="foot"><span>Kelompok 3 · PC Lab Kampus</span><span>Terima kasih · sesi tanya jawab per anggota</span></div>
+  <div class="foot"><span>Kelompok 6 · PC Lab Kampus</span><span>Terima kasih · sesi tanya jawab per anggota</span></div>
 </section>
 
 </body>

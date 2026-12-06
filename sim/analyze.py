@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quantitative analysis for the OAK report (Kelompok 3).
+"""Quantitative analysis for the OAK report (Kelompok 6).
 
 Consumes the Ripes JSON reports in sim/reports/ and produces:
   * sim/reports/page_fifo_lru.csv  - FIFO vs LRU page-replacement faults

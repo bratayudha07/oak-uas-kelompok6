@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Kelompok 3 — Analisis Arsitektur PC Laboratorium Kampus</title>
+<title>Kelompok 6 — Analisis Arsitektur PC Laboratorium Kampus</title>
 <style>
   @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
   :root {
@@ -88,13 +88,13 @@
   <div class="kicker">Laporan Proyek Akhir (UAS) · Organisasi dan Arsitektur Komputer</div>
   <h1>Analisis Arsitektur Komputer pada PC Laboratorium Kampus:<br>
       Pipeline, Hierarki Memori, BUS I/O, dan Efisiensi Daya</h1>
-  <p class="subtitle">Studi kasus PC laboratorium berbasis Intel Core i5-12400 dengan pembanding AMD Ryzen 5 5600G · Kelompok 3</p>
+  <p class="subtitle">Studi kasus PC laboratorium berbasis Intel Core i5-12400 dengan pembanding AMD Ryzen 5 5600G · Kelompok 6</p>
 
   <table class="meta">
     <tr><td>Mata kuliah</td><td>Organisasi dan Arsitektur Komputer (INF62310, 3 SKS, Semester 2)</td></tr>
     <tr><td>Dosen pengampu</td><td>Layli Hardiyanti, S.Kom., M.M.S.I.</td></tr>
     <tr><td>Tahun akademik</td><td>2025/2026 · cakupan materi Pertemuan 8–15 (CPMK0303)</td></tr>
-    <tr><td>Kelompok / kasus</td><td>Kelompok 3 · Komputer Laboratorium Kampus / PC Kantor Standar</td></tr>
+    <tr><td>Kelompok / kasus</td><td>Kelompok 6 · Komputer Laboratorium Kampus / PC Kantor Standar</td></tr>
     <tr><td>Sistem target</td><td>PC Lab A: i5-12400 + B660 + 16 GB DDR4-3200 + NVMe PCIe 4.0 x4<br>
         Pembanding: PC Kantor B: Ryzen 5 5600G + B550 + 16 GB DDR4-3200 + NVMe PCIe 3.0 x4</td></tr>
     <tr><td>Alat simulasi</td><td>Ripes 2.3.1 (RISC-V, mode CLI) · Python 3 (analisis FIFO/LRU &amp; AMAT) · Spreadsheet-ready CSV</td></tr>
@@ -129,7 +129,7 @@
 
 <h3>1.1 Konteks, batasan, dan metode</h3>
 <p>Laboratorium Informatika kampus mengoperasikan PC kantor standar untuk praktikum pemrograman,
-browser e-learning, dan perangkat lunak perkantoran. Kelompok 3 menganalisis kelas perangkat ini
+browser e-learning, dan perangkat lunak perkantoran. Kelompok 6 menganalisis kelas perangkat ini
 dengan dua konfigurasi acuan yang mewakili dua generasi platform yang paling umum di lab:
 platform Intel LGA1700 (Core i5-12400 + B660) dan platform AMD AM4 (Ryzen 5 5600G + B550).
 Konfigurasi acuan dipilih karena keduanya berada pada kelas harga dan TDP yang sama (65 W),
@@ -677,7 +677,7 @@ Tidak ada gambar yang disalin dari internet: setiap diagram dibuat sendiri dan t
 berkas Draw.io asli di <code>docs/diagram/drawio/*.drawio</code> (85–155 shape per diagram, dapat
 dibuka dan diedit di app.diagrams.net, bukan bitmap). Perhitungan cache, AMAT, FIFO/LRU, bandwidth,
 dan daya tersedia sebagai buku kerja berformula di
-<code>docs/sheets/Kelompok3_OAK_Perhitungan.xlsx</code> (kompatibel Google Sheets).</p>
+<code>docs/sheets/Kelompok6_OAK_Perhitungan.xlsx</code> (kompatibel Google Sheets).</p>
 
 <p class="footnote">Keterbatasan yang diakui: (1) Ripes memodelkan RISC-V, bukan x86, sehingga angka siklus
 tidak dapat dibandingkan langsung dengan i5-12400/5600G; (2) simulasi cache Ripes tidak memengaruhi waktu

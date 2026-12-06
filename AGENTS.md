@@ -12,13 +12,13 @@ pdftotext -layout "Panduan Proyek Akhir (UAS) - Organisasi dan Arsitektur Komput
 ```
 
 ## Current assignment state
-- **Kelompok 3 — Komputer Laboratorium Kampus / PC Kantor Standar** (Intel Core i5 / AMD Ryzen 5).
+- **Kelompok 6 — Komputer Laboratorium Kampus / PC Kantor Standar** (Intel Core i5 / AMD Ryzen 5).
 - Focus: pipelining & superscalar execution, L1/L2/L3 hierarchy, PCIe / SATA-NVMe / USB interconnects.
 - **Mandatory simulation**: a data-dependent instruction sequence in Ripes **5-stage pipeline** mode showing a pipeline hazard and its handling. This criterion is worth 15 of the report's 60 points (tied with memory and AI/security) — capture the pipeline diagram, not just numbers.
 - Lab PCs may be inspected directly for real specs; cite vendor datasheets (Intel ARK, AMD, WikiChip, TechPowerUp) — never copied images, all diagrams redrawn in Draw.io/Canva.
 
 ## Non-negotiable deliverable format
-- Report: A4, 12–15 pages (excl. appendices), PDF named `Kelompok3_<StudiKasus>_OAK2026.pdf`.
+- Report: A4, 12–15 pages (excl. appendices), PDF named `Kelompok6_<StudiKasus>_OAK2026.pdf`.
 - Fixed chapter order: (1) Profil Sistem & Tabel Spesifikasi; (2) CPU & Simulasi Instruksi; (3) Hierarki Memori & Page Replacement; (4) Diagram BUS, I/O & Akselerator AI; (5) Keamanan Hardware & Efisiensi Daya; (6) Daftar Pustaka.
 - Slides: 8–10, visual-first (diagrams, comparison tables, screenshots).
 - Every chapter must answer the 5 mandatory steps in §4 of the brief (role split, spec table, self-made block diagram, simulation screenshots + calculation tables, bottleneck/security/power analysis). A report missing any of the five loses points even if otherwise complete.
@@ -40,7 +40,7 @@ Draw.io sources are real, editable diagrams (not bitmaps): `docs/diagram/svg_to_
 converts every SVG into `docs/diagram/drawio/<name>.drawio`, where each rect/label/line becomes a
 native mxCell — 85 shapes for the block diagram, 155 for the pipeline timeline. Open them in
 app.diagrams.net. The cache/AMAT/FIFO-LRU/bus/power arithmetic lives in a formula workbook
-(`docs/sheets/build_workbook.py` → `docs/sheets/Kelompok3_OAK_Perhitungan.xlsx`, 6 sheets, all
+(`docs/sheets/build_workbook.py` → `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx`, 6 sheets, all
 computed cells are live formulas so it imports cleanly into Google Sheets).
 
 ## Ripes CLI (installed: `ripes-bin` 2.3.1 at `/usr/bin/ripes`)
@@ -104,13 +104,13 @@ Built and verified. Nothing here needs re-deriving unless a number changes.
 
 | Artifact | Path | Notes |
 |---|---|---|
-| Report PDF | `docs/Kelompok3_PC-Lab-Kampus_OAK2026.pdf` | 14 pp: cover + 13 body/appendix, A4, 6 chapters in the mandated order |
+| Report PDF | `docs/Kelompok6_PC-Lab-Kampus_OAK2026.pdf` | 14 pp: cover + 13 body/appendix, A4, 6 chapters in the mandated order |
 | Slides PDF | `docs/salindia.pdf` | 10 slides, A4 landscape, visual-first |
 | Simulation data | `sim/reports/*.json`, `*.txt`, `summary.csv` | 24 CLI runs, regenerable via `sim/run_all.sh` |
 | Derived tables | `sim/reports/{amat,emat,page_fifo_lru,bus_bandwidth}.csv` | produced by `sim/analyze.py` |
 | Diagram PNGs | `evidence/screenshots/*.png` | 2000 px renders for the appendix / Q&A |
 | Draw.io sources | `docs/diagram/drawio/*.drawio` | editable mxCell diagrams + `evidence/drawio/*.png` exports |
-| Calculation workbook | `docs/sheets/Kelompok3_OAK_Perhitungan.xlsx` | 6 formula sheets, Google-Sheets compatible |
+| Calculation workbook | `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx` | 6 formula sheets, Google-Sheets compatible |
 
 Reference hardware used throughout (lab PCs were *not* measured; the local laptop is a Celeron
 N4120 and must never be cited as lab data): **Intel Core i5-12400 + B660** as the primary system,
