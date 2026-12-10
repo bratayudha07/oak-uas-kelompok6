@@ -11,7 +11,7 @@ dan perhitungan yang dapat direproduksi.
 | `docs/Kelompok6_PC-Lab-Kampus_OAK2026.pdf` | Laporan 14 halaman A4, 6 bab + lampiran |
 | `docs/salindia.pdf` | Salindia 10 slide A4 landscape |
 | `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx` | Buku kerja 6 lembar, semua sel hasil berupa formula (kompatibel Google Sheets) |
-| `docs/diagram/drawio/*.drawio` | Sumber Draw.io asli (shape mxCell, bukan bitmap) |
+| `docs/diagram/diagram-oak.drawio` | Sumber Draw.io satu berkas, 11 halaman (shape mxCell, bukan bitmap) |
 
 ## Hasil utama
 
@@ -37,7 +37,7 @@ python3 sim/analyze.py                     # AMAT, FIFO/LRU, EMAT, bandwidth
 python3 sim/make_pipeline_svg.py           # timeline pipeline dari JSON Ripes
 python3 docs/diagram/build_diagrams.py     # diagram blok, hierarki, cache, FIFO/LRU, BUS
 python3 docs/diagram/chart_build.py        # grafik batang salindia
-python3 docs/diagram/svg_to_drawio.py      # SVG -> .drawio (native shape)
+python3 docs/diagram/svg_to_drawio.py      # SVG -> satu .drawio, 11 halaman
 uv run --with openpyxl python3 docs/sheets/build_workbook.py
 bash docs/build.sh                         # PDF laporan + salindia (Chromium headless)
 ```

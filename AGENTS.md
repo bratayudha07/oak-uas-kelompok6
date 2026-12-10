@@ -27,9 +27,9 @@ pdftotext -layout "Panduan Proyek Akhir (UAS) - Organisasi dan Arsitektur Komput
 
 ## Layout (current, all populated)
 ```
-docs/      laporan.html, salindia.html, diagram/*.svg + diagram/drawio/*.drawio, sheets/*.xlsx, *.pdf
+docs/      laporan.html, salindia.html, diagram/*.svg + diagram/diagram-oak.drawio, sheets/*.xlsx, *.pdf
 sim/       asm/*.S, gen_asm.py, run_all.sh, analyze.py, make_pipeline_svg.py, reports/
-evidence/  screenshots/*.png (SVG renders), drawio/*.png (Draw.io exports), sheets/*.pdf
+evidence/  screenshots/*.png (SVG renders), drawio/*.png + diagram-oak.pdf (Draw.io), sheets/*.pdf
 ```
 Diagrams are *generated*, not drawn by hand: `docs/diagram/build_diagrams.py` (block, hierarchy,
 cache mapping, FIFO/LRU, bus budget) and `docs/diagram/chart_build.py` (slide bar charts) emit SVG
@@ -37,8 +37,8 @@ from primitives in code, and `sim/make_pipeline_svg.py` renders the pipeline tim
 Ripes' JSON. Regenerating the PDFs is one command: `bash docs/build.sh` (headless Chromium).
 
 Draw.io sources are real, editable diagrams (not bitmaps): `docs/diagram/svg_to_drawio.py`
-converts every SVG into `docs/diagram/drawio/<name>.drawio`, where each rect/label/line becomes a
-native mxCell — 85 shapes for the block diagram, 155 for the pipeline timeline. Open them in
+converts every SVG into one page of `docs/diagram/diagram-oak.drawio`, where each rect/label/line
+becomes a native mxCell — 11 pages, 486 shapes (85 for the block diagram, 155 for the pipeline grid). Open them in
 app.diagrams.net. The cache/AMAT/FIFO-LRU/bus/power arithmetic lives in a formula workbook
 (`docs/sheets/build_workbook.py` → `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx`, 6 sheets, all
 computed cells are live formulas so it imports cleanly into Google Sheets).
@@ -94,6 +94,27 @@ Processor models (`--proc`), with measured behaviour on one `lw` → `add` load-
 
 `_NO_HZ` variants execute hazard-containing programs **incorrectly and silently** — that is the provable hazard evidence, so pair them with `--regs` and `--timeout`. Bare `RV32_5MC` is not a valid name (help text prints, exit ≠ 0).
 
+## Capturing a Ripes GUI screenshot (appendix / Q&A)
+
+The CLI cannot export images, so a real screenshot comes from the GUI. Verified shortcuts in 2.3.1:
+`F3` reset, `F4` reverse, `F5` single clock, `F6` auto-clock, `F8` run to completion. `F5` only advances one
+cycle — the run button is `F8`.
+
+1. Open `sim/asm/hazard_loaduse.S` (`Ctrl+O`), stay on the **Processor** tab; the status bar must read
+   “5-stage processor · ISA: RV32IMC”. The processor list is behind the chip icon on the left.
+2. Press `F8`. Execution info should show **Cycles 17**, **CPI 1.70**, **Insts. retired 10**.
+3. Click the rightmost toolbar icon (spreadsheet glyph) = *Show pipeline diagram*. The dialog holds the
+   IF/ID/EX/MEM/WB table with the `-` stall slots and a copy button (copies TSV for Sheets).
+   Resize the window first so all 17 cycles and the row labels are visible.
+4. Capture the whole window + the dialog: `grim -g "$(slurp)" -o evidence/lab/ripes-pipeline.png`
+   (Omarchy: the screenshot hotkey). Repeat with the console clear for a second, uncluttered shot.
+5. For the silent-wrong-result screenshot, switch to `RV32_5S_NO_HZ`, run `hazard_loaduse.S` and capture
+   the register panel showing `x28 = 0x1000000f` with only 10 cycles.
+
+`sim/reports/hazard_loaduse.RV32_5S.txt` already contains the same grid as plain text, and
+`sim/make_pipeline_svg.py` renders it to `docs/diagram/pipeline-hazard.svg`; the GUI shot is only needed if
+the lecturer asks for a literal screenshot.
+
 ## Working rules
 - Do not invent hardware numbers. Every spec in the report must trace to a vendor datasheet or a captured Ripes/CircuitVerse/Sheets artifact in `evidence/`.
 - When stating cache/AMAT/page-replacement results, save the generated JSON or screenshot alongside the claim; the Q&A session grades individual mastery of exactly these numbers.
@@ -109,7 +130,7 @@ Built and verified. Nothing here needs re-deriving unless a number changes.
 | Simulation data | `sim/reports/*.json`, `*.txt`, `summary.csv` | 24 CLI runs, regenerable via `sim/run_all.sh` |
 | Derived tables | `sim/reports/{amat,emat,page_fifo_lru,bus_bandwidth}.csv` | produced by `sim/analyze.py` |
 | Diagram PNGs | `evidence/screenshots/*.png` | 2000 px renders for the appendix / Q&A |
-| Draw.io sources | `docs/diagram/drawio/*.drawio` | editable mxCell diagrams + `evidence/drawio/*.png` exports |
+| Draw.io sources | `docs/diagram/diagram-oak.drawio` | 11-page editable workbook + `evidence/drawio/diagram-oak.pdf` |
 | Calculation workbook | `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx` | 6 formula sheets, Google-Sheets compatible |
 
 Reference hardware used throughout (lab PCs were *not* measured; the local laptop is a Celeron

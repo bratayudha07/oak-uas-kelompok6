@@ -663,7 +663,7 @@ python3 docs/diagram/build_diagrams.py     # blok, hierarki, cache, FIFO/LRU, BU
 python3 docs/diagram/chart_build.py        # grafik batang untuk salindia
 python3 sim/make_pipeline_svg.py           # timeline pipeline dari JSON Ripes
 # 4. Sumber Draw.io (dapat diedit di app.diagrams.net)
-python3 docs/diagram/svg_to_drawio.py      # SVG -> .drawio, tiap kotak/label/garis jadi shape asli
+python3 docs/diagram/svg_to_drawio.py      # SVG -> satu .drawio, 11 halaman, shape asli
 # 5. Buku kerja perhitungan (Google Sheets: File > Import)
 uv run --with openpyxl python3 docs/sheets/build_workbook.py
 # 6. PDF laporan & salindia
@@ -674,8 +674,8 @@ bash docs/build.sh</pre>
 <code>sim/reports/*.json</code> dan <code>*.txt</code> sebagai bukti mentah Ripes.
 Seluruh program <code>.S</code> dihasilkan ulang secara deterministik oleh <code>sim/gen_asm.py</code>.
 Tidak ada gambar yang disalin dari internet: setiap diagram dibuat sendiri dan tersedia sebagai
-berkas Draw.io asli di <code>docs/diagram/drawio/*.drawio</code> (85–155 shape per diagram, dapat
-dibuka dan diedit di app.diagrams.net, bukan bitmap). Perhitungan cache, AMAT, FIFO/LRU, bandwidth,
+berkas Draw.io asli <code>docs/diagram/diagram-oak.drawio</code> (satu berkas, 11 halaman, 486 shape,
+dapat dibuka dan diedit di app.diagrams.net, bukan bitmap). Perhitungan cache, AMAT, FIFO/LRU, bandwidth,
 dan daya tersedia sebagai buku kerja berformula di
 <code>docs/sheets/Kelompok6_OAK_Perhitungan.xlsx</code> (kompatibel Google Sheets).</p>
 

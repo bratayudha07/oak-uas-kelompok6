@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Convert the generated SVG diagrams into editable draw.io (.drawio) sources.
+"""Convert the generated SVG diagrams into one editable draw.io workbook.
 
 The UAS brief requires the block diagram to be *made in Draw.io or Canva*
 ("menggunakan Draw.io atau Canva"). The diagrams here are generated from code,
 so this script re-expresses every rectangle, label and connector as native
-draw.io shapes (mxGraph vertices/edges). The result opens in app.diagrams.net
-as an ordinary, editable diagram — nothing is an embedded bitmap.
+draw.io shapes (mxGraph vertices/edges), one page per diagram, inside a single
+multi-page `.drawio` file.
+
+Result: `docs/diagram/diagram-oak.drawio` — open it in app.diagrams.net and the
+page tabs at the bottom hold all 11 diagrams. Nothing is an embedded bitmap.
 
 Usage:
-    python3 docs/diagram/svg_to_drawio.py            # all SVG in docs/diagram
-    python3 docs/diagram/svg_to_drawio.py a.svg ...  # selected files
+    python3 docs/diagram/svg_to_drawio.py
 """
 from __future__ import annotations
 
@@ -20,7 +22,22 @@ from pathlib import Path
 
 NS = "{http://www.w3.org/2000/svg}"
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "drawio"
+OUT = HERE / "diagram-oak.drawio"
+
+# Page order follows the report, not the alphabet.
+PAGES = [
+    ("blok-sistem", "1 · Blok sistem"),
+    ("hierarki-memori", "2 · Hierarki memori"),
+    ("cache-mapping", "3 · Pemetaan cache"),
+    ("pipeline-hazard", "4 · Pipeline hazard"),
+    ("lru-fifo", "5 · FIFO vs LRU"),
+    ("bus-budget", "6 · Anggaran BUS"),
+    ("bus-compact", "7 · Bandwidth per link"),
+    ("ipc-bars", "8 · IPC"),
+    ("ipc-compact", "9 · IPC ringkas"),
+    ("daya-bars", "10 · Performance per watt"),
+    ("daya-compact", "11 · Daya ringkas"),
+]
 
 
 def esc(s: str) -> str:
@@ -40,9 +57,9 @@ def text_width(s: str, size: float) -> float:
     return max(8.0, len(s) * size * 0.52)
 
 
-def convert(src: Path, dst: Path) -> int:
-    tree = ET.parse(src)
-    root = tree.getroot()
+def page_body(src: Path) -> tuple[float, float, str, int]:
+    """Turn one SVG into mxCells; return (width, height, xml, shape count)."""
+    root = ET.parse(src).getroot()
     vb = (root.get("viewBox") or "0 0 900 600").split()
     page_w, page_h = float(vb[2]), float(vb[3])
 
@@ -110,30 +127,35 @@ def convert(src: Path, dst: Path) -> int:
                 f'<mxPoint x="{x2:.1f}" y="{y2:.1f}" as="targetPoint"/>'
                 f'</mxGeometry></mxCell>')
 
-    body = "".join(cells)
-    xml = (
-        '<mxfile host="app.diagrams.net" type="device">'
-        f'<diagram id="{esc(src.stem)}" name="{esc(src.stem)}">'
-        f'<mxGraphModel dx="{page_w:.0f}" dy="{page_h:.0f}" grid="1" gridSize="8" '
-        f'guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" '
-        f'pageScale="1" pageWidth="{page_w:.0f}" pageHeight="{page_h:.0f}" math="0" '
-        'shadow="0">'
-        f'<root><mxCell id="0"/><mxCell id="1" parent="0"/>{body}</root>'
-        "</mxGraphModel></diagram></mxfile>\n"
-    )
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_text(xml)
-    return n - 2
+    return page_w, page_h, "".join(cells), n - 2
 
 
-def main() -> None:
-    args = sys.argv[1:]
-    files = [Path(a) for a in args] if args else sorted(HERE.glob("*.svg"))
-    for f in files:
-        target = OUT / (f.stem + ".drawio")
-        count = convert(f, target)
-        print(f"{f.name} -> {target.relative_to(HERE.parent.parent)} ({count} shapes)")
+def build() -> int:
+    diagrams: list[str] = []
+    total = 0
+    for stem, label in PAGES:
+        src = HERE / f"{stem}.svg"
+        if not src.exists():
+            print(f"! lewati {src.name}: tidak ada", file=sys.stderr)
+            continue
+        w, h, body, count = page_body(src)
+        total += count
+        diagrams.append(
+            f'<diagram id="{esc(stem)}" name="{esc(label)}">'
+            f'<mxGraphModel dx="{w:.0f}" dy="{h:.0f}" grid="1" gridSize="8" guides="1" '
+            f'tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" '
+            f'pageWidth="{w + 60:.0f}" pageHeight="{h + 30:.0f}" math="0" shadow="0">'
+            f'<root><mxCell id="0"/><mxCell id="1" parent="0"/>{body}</root>'
+            f'</mxGraphModel></diagram>')
+        print(f"  {stem:16s} -> {label:26s} ({count} shape)")
+
+    xml = ('<mxfile host="app.diagrams.net" type="device" version="31.7.0">'
+           + "".join(diagrams) + "</mxfile>\n")
+    OUT.write_text(xml)
+    print(f"{OUT.relative_to(HERE.parent.parent)} — {len(diagrams)} halaman, {total} shape, "
+          f"{OUT.stat().st_size / 1024:.0f} KB")
+    return len(diagrams)
 
 
 if __name__ == "__main__":
-    main()
+    build()
