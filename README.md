@@ -12,6 +12,7 @@ dan perhitungan yang dapat direproduksi.
 | `docs/salindia.pdf` | Salindia 10 slide A4 landscape |
 | `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx` | Buku kerja 6 lembar, semua sel hasil berupa formula (kompatibel Google Sheets) |
 | `docs/diagram/diagram-oak.drawio` | Sumber Draw.io satu berkas, 11 halaman (shape mxCell, bukan bitmap) |
+| `docs/notes/rips/` | Catatan belajar modular tentang simulasi Ripes (10 berkas Markdown, Obsidian-ready) |
 
 ## Hasil utama
 
@@ -54,3 +55,16 @@ bash docs/build.sh                         # PDF laporan + salindia (Chromium he
    di Bab 6. Tidak ada gambar yang disalin dari internet.
 
 Ringkasan konteks kerja dan jebakan CLI Ripes ada di [`AGENTS.md`](AGENTS.md).
+
+Penjelasan bertahap — dari ISA sampai kenapa `x28` menjadi `0x1000000f` — ada di
+[`docs/notes/rips/00-peta-bacaan.md`](docs/notes/rips/00-peta-bacaan.md). Mulai dari sana; catatan
+tersebut saling bertaut dengan wikilink dan bisa dibuka sebagai vault Obsidian.
+
+### Membaca catatan di Obsidian
+
+```bash
+obsidian open "UTSOAKA"   # atau: File > Open folder as vault -> folder repo ini
+```
+
+Buka **folder repo** sebagai vault (bukan `docs/notes/rips` saja), supaya embed `![[pipeline-hazard.svg]]`
+dan `![[ripes-5stage.png]]` menemukan berkasnya di `docs/diagram/` dan `evidence/lab/`.
