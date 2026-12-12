@@ -28,7 +28,7 @@ pdftotext -layout "Panduan Proyek Akhir (UAS) - Organisasi dan Arsitektur Komput
 ## Layout (current, all populated)
 ```
 docs/      laporan.html, salindia.html, diagram/*.svg + diagram/diagram-oak.drawio, sheets/*.xlsx, *.pdf,
-           notes/rips/*.md (catatan belajar, Obsidian-ready)
+           notes/*.md + notes/{profil,rips,memori,bus,daya}/*.md (catatan belajar, Obsidian-ready)
 sim/       asm/*.S, gen_asm.py, run_all.sh, analyze.py, make_pipeline_svg.py, reports/
 evidence/  screenshots/*.png (SVG renders), lab/*.png (Ripes GUI captures), drawio/*.png +
            diagram-oak.pdf (Draw.io), sheets/*.pdf
@@ -135,7 +135,7 @@ Built and verified. Nothing here needs re-deriving unless a number changes.
 | Ripes GUI captures | `evidence/lab/*.png` | 5 shots: correct run (17 cyc), pipeline dialog, no-hazard warning |
 | Draw.io sources | `docs/diagram/diagram-oak.drawio` | 11-page editable workbook + `evidence/drawio/diagram-oak.pdf` |
 | Calculation workbook | `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx` | 6 formula sheets, Google-Sheets compatible |
-| Study notes | `docs/notes/rips/*.md` | 10 linked Obsidian notes; start at `00-peta-bacaan` |
+| Study notes | `docs/notes/*.md` + `docs/notes/{profil,rips,memori,bus,daya}/` | 26 linked Obsidian notes; start at `00-peta-laporan`, cheat sheet at `05-ringkasan-angka` |
 
 Reference hardware used throughout (lab PCs were *not* measured; the local laptop is a Celeron
 N4120 and must never be cited as lab data): **Intel Core i5-12400 + B660** as the primary system,

@@ -23,5 +23,8 @@ core.*
 /tmp/
 *.tmp
 
+# Obsidian per-user vault state (notes themselves are plain Markdown and tracked)
+.obsidian/
+
 # Brief from the lecturer is not redistributed in this public repo
 Panduan Proyek Akhir (UAS) - Organisasi dan Arsitektur Komputer.pdf

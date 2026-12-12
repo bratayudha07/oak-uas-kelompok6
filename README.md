@@ -12,7 +12,7 @@ dan perhitungan yang dapat direproduksi.
 | `docs/salindia.pdf` | Salindia 10 slide A4 landscape |
 | `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx` | Buku kerja 6 lembar, semua sel hasil berupa formula (kompatibel Google Sheets) |
 | `docs/diagram/diagram-oak.drawio` | Sumber Draw.io satu berkas, 11 halaman (shape mxCell, bukan bitmap) |
-| `docs/notes/rips/` | Catatan belajar modular tentang simulasi Ripes (10 berkas Markdown, Obsidian-ready) |
+| `docs/notes/` | Catatan belajar modular, 26 berkas Markdown Obsidian-ready (peta + 5 bab) |
 
 ## Hasil utama
 
@@ -56,9 +56,10 @@ bash docs/build.sh                         # PDF laporan + salindia (Chromium he
 
 Ringkasan konteks kerja dan jebakan CLI Ripes ada di [`AGENTS.md`](AGENTS.md).
 
-Penjelasan bertahap — dari ISA sampai kenapa `x28` menjadi `0x1000000f` — ada di
-[`docs/notes/rips/00-peta-bacaan.md`](docs/notes/rips/00-peta-bacaan.md). Mulai dari sana; catatan
-tersebut saling bertaut dengan wikilink dan bisa dibuka sebagai vault Obsidian.
+Penjelasan bertahap untuk seluruh laporan ada di [`docs/notes/00-peta-laporan.md`](docs/notes/00-peta-laporan.md):
+peta per bab, jalur baca sesuai peran, dan tabel angka + sumbernya. Untuk Bab 2 (Ripes) langsung
+ke [`docs/notes/rips/00-peta-bacaan.md`](docs/notes/rips/00-peta-bacaan.md); ringkasan angka
+seluruh bab ada di [`docs/notes/05-ringkasan-angka.md`](docs/notes/05-ringkasan-angka.md).
 
 ### Membaca catatan di Obsidian
 

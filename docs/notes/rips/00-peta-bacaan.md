@@ -13,6 +13,8 @@ status: selesai
 
 # Ripes dari nol — peta bacaan
 
+[[00-peta-laporan|← Peta seluruh laporan]] · Bab 2 dari 5
+
 > [!info] Untuk siapa catatan ini
 > Untuk kamu yang harus **menjelaskan** simulasi Ripes di sidang, bukan sekadar menampilkan
 > tangkapan layar. Setelah membaca semuanya, kamu harus bisa menjawab "kenapa 17 siklus?",
@@ -25,8 +27,9 @@ status: selesai
 
 > [!note] Cakupan
 > Catatan ini khusus **bagian Ripes (Bab 2 laporan)**: ISA, pipeline, hazard, eksperimen,
-> membaca grid, kegagalan senyap, dan skenario pendukung. Bab memori, BUS, keamanan, dan daya
-> punya logika sendiri dan tidak dibahas di sini.
+> membaca grid, kegagalan senyap, dan skenario pendukung. Bab lain punya set sendiri:
+> memori → [[01-hierarki-dan-latensi]], BUS → [[01-bandwidth]], keamanan/daya →
+> [[01-keamanan-hardware]]. Semua bermuara di [[05-ringkasan-angka]].
 
 ## Urutan baca
 
@@ -77,8 +80,8 @@ gambarnya ada di `docs/diagram/` dan `evidence/lab/`. Kalau embed muncul sebagai
 klik saja — berkasnya ada.
 
 Gambar yang dipakai:
-- `![[pipeline-hazard.svg]]` — timeline hasil render data Ripes (`docs/diagram/`).
-- `![[ripes-5stage.png]]`, `![[ripes-no-hazard.png]]`, `![[ripes-no-hazard-pipeline.png]]` —
+- ![[pipeline-hazard.svg]] — timeline hasil render data Ripes (`docs/diagram/`).
+- ![[ripes-5stage.png]], ![[ripes-no-hazard.png]], ![[ripes-no-hazard-pipeline.png]] —
   tangkapan antarmuka (`evidence/lab/`).
 
 → Lanjut: [[01-isa-vs-mikroarsitektur]]
