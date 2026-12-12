@@ -8,7 +8,7 @@ dan perhitungan yang dapat direproduksi.
 
 | Berkas | Isi |
 |---|---|
-| `docs/Kelompok6_PC-Lab-Kampus_OAK2026.pdf` | Laporan 14 halaman A4, 6 bab + lampiran |
+| `docs/Kelompok6_PC-Lab-Kampus_OAK2026.pdf` | Laporan 15 halaman A4, 6 bab + lampiran |
 | `docs/salindia.pdf` | Salindia 10 slide A4 landscape |
 | `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx` | Buku kerja 6 lembar, semua sel hasil berupa formula (kompatibel Google Sheets) |
 | `docs/diagram/diagram-oak.drawio` | Sumber Draw.io satu berkas, 11 halaman (shape mxCell, bukan bitmap) |

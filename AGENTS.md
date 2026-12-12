@@ -29,7 +29,8 @@ pdftotext -layout "Panduan Proyek Akhir (UAS) - Organisasi dan Arsitektur Komput
 ```
 docs/      laporan.html, salindia.html, diagram/*.svg + diagram/diagram-oak.drawio, sheets/*.xlsx, *.pdf
 sim/       asm/*.S, gen_asm.py, run_all.sh, analyze.py, make_pipeline_svg.py, reports/
-evidence/  screenshots/*.png (SVG renders), drawio/*.png + diagram-oak.pdf (Draw.io), sheets/*.pdf
+evidence/  screenshots/*.png (SVG renders), lab/*.png (Ripes GUI captures), drawio/*.png +
+           diagram-oak.pdf (Draw.io), sheets/*.pdf
 ```
 Diagrams are *generated*, not drawn by hand: `docs/diagram/build_diagrams.py` (block, hierarchy,
 cache mapping, FIFO/LRU, bus budget) and `docs/diagram/chart_build.py` (slide bar charts) emit SVG
@@ -125,11 +126,12 @@ Built and verified. Nothing here needs re-deriving unless a number changes.
 
 | Artifact | Path | Notes |
 |---|---|---|
-| Report PDF | `docs/Kelompok6_PC-Lab-Kampus_OAK2026.pdf` | 14 pp: cover + 13 body/appendix, A4, 6 chapters in the mandated order |
+| Report PDF | `docs/Kelompok6_PC-Lab-Kampus_OAK2026.pdf` | 15 pp: cover + 14 body/appendix, A4, 6 chapters in the mandated order |
 | Slides PDF | `docs/salindia.pdf` | 10 slides, A4 landscape, visual-first |
 | Simulation data | `sim/reports/*.json`, `*.txt`, `summary.csv` | 24 CLI runs, regenerable via `sim/run_all.sh` |
 | Derived tables | `sim/reports/{amat,emat,page_fifo_lru,bus_bandwidth}.csv` | produced by `sim/analyze.py` |
 | Diagram PNGs | `evidence/screenshots/*.png` | 2000 px renders for the appendix / Q&A |
+| Ripes GUI captures | `evidence/lab/*.png` | 5 shots: correct run (17 cyc), pipeline dialog, no-hazard warning |
 | Draw.io sources | `docs/diagram/diagram-oak.drawio` | 11-page editable workbook + `evidence/drawio/diagram-oak.pdf` |
 | Calculation workbook | `docs/sheets/Kelompok6_OAK_Perhitungan.xlsx` | 6 formula sheets, Google-Sheets compatible |
 
@@ -162,8 +164,9 @@ TechPowerUp; UHD 730 max dynamic clock is **1,45 GHz** (ARK), so FP32 ≈ 24 EU 
    page-in. Swap those for measured lab values and only the numbers change, not the structure.
 4. Every hardware number in the report is traceable to `sim/reports/` or a cited vendor page; the
    report says so explicitly in §1.1 and in the closing footnote.
-5. The "screenshot" the brief asks for is satisfied by the Ripes **CLI report grid** re-rendered from
-   the same JSON (`sim/make_pipeline_svg.py`) plus the raw `*.txt` grid. The GUI is not launched for
-   automation: it restores whatever was last open and its shortcuts cannot be scripted reliably here.
-   If a lecturer insists on a GUI capture, open `sim/asm/hazard_loaduse.S` (already the Ripes.conf
-   source), select the 5-stage processor, press Run, and screenshot the pipeline view — 30 seconds.
+5. The brief's screenshot requirement is met twice over: Gambar 2 is the CLI grid re-rendered from
+   the same JSON (`sim/make_pipeline_svg.py`), and Gambar 3–5 are real GUI captures stored in
+   `evidence/lab/` (correct run 17 cycles, pipeline dialog with `-` slots, no-hazard warning `a7: 0`).
+   The fifth capture, `ripes-no-hazard-pipeline.png`, shows the same program as a grid with no stall at
+   all. Captures were taken by hand in the GUI; automation still uses the CLI only, because the GUI
+   restores its last session and cannot be scripted reliably here.
